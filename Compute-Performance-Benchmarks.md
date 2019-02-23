@@ -12,7 +12,7 @@ Extreme-AO test: 3kHz, 14,400 sensors, 2000 actuators, 1089 control modes, modal
 
 Test system:
 
-    Dual-socket Intel scalable 6150 running at 3GHz (turbo), RAM=315GB
+    Dual-socket Intel scalable 6140 running at 3GHz (turbo), RAM=315GB
     GPUs: Nvidia RTX2080Ti (x2), GTX1080Ti (x2), GTX980Ti (x4)
     kernel: 4.18.0-15-lowlatency #16-Ubuntu SMP PREEMPT
     cacao v0.1.02-dev
