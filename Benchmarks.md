@@ -47,8 +47,26 @@ The highest load is on the GPU performing MVM#1 (43% utilization).
 
 
 
+## Predictive Control: 500-modes, 16th order prediction
 
+In this test, the loop is running at 2kHz. A new predictive filter is computed every 200,000 measurements (100 sec). The data matrix size is 5GB (400x16x200000 elements, single precision). A single GPU performs the required SVD computation. The problem size is just below the memory limit for a RTX2018Ti GPU.
 
+    Time to accumulate new data matrix               :  100 sec
+    Total predictive filter compute + update time    :   26 sec
+    Timing info: 
+    [setup]                                  0.054 ms
+    [copy input to GPU]                   1742.331 ms
+    [compute trans(A) x A]                1498.422 ms
+    [setup]                                  0.024 ms
+    [Compute eigenvalues]                 1896.963 ms
+    [Select eigenvalues]                   702.780 ms
+    [Compute M2]                            32.967 ms
+    [Compute Ainv]                        1172.749 ms
+    [Get Ainv from GPU]                   2189.683 ms
+    [output setup]                           0.005 ms
+    [Write output array]                  2119.278 ms
+    [Test output]                            0.001 ms
+    [Optional gemm]                        701.399 ms
 
 
 
