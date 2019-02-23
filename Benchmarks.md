@@ -1,3 +1,15 @@
+# Summary
+
+Mixed GPU/CPU system
+
+Extreme-AO test: 3kHz, 14,400 sensors, 2000 actuators, 1089 control modes, modal control with pseudo-open loop reconstruction.
+
+**ExAO loop can run at 4.3 kHz (2 GPUs total), or 5.2 kHz (4 GPUs total).**
+
+**At 2kHz loop speed, a 16-step/500 modes predictive control can be updated every 100 sec with a 26 sec latency.**
+
+---
+
 Test system:
 
     Dual-socket Intel scalable 6150 running at 3GHz (turbo), RAM=315GB
