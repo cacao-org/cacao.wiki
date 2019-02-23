@@ -1,4 +1,6 @@
-# Running AO control loop, mixed CPU/GPU
+## Running AO control loop, mixed CPU/GPU
+
+In this test, we rely on GPUs to perform the compute intensive steps.
 
 Test case: 
 - 14,400 sensors, 2000 actuators, 3 kHz loop.
