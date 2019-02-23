@@ -38,7 +38,13 @@ CPU utilization (intel Xeon scalable 6140)
     aolrun process (main loop)   17.5%  (per core, deployed on 6 cores)
     dmcomb process               11.4%  (single core)
 
-The highest load is on the GPU performing MVM#1 (43% utilization). The max loop speed for this configuration would be approximately 7 kHz, at which point MVM#1 takes 100% of a single GPU.
+The highest load is on the GPU performing MVM#1 (43% utilization).
+
+**The max compute loop speed for this configuration would be approximately 7 kHz**, at which point MVM#1 takes 100% of a single GPU.
+
+
+## Splitting MVM#1 to multiple GPUs
+
 
 
 
