@@ -40,7 +40,7 @@ CPU utilization (intel Xeon scalable 6140)
 
 The highest load is on the GPU performing MVM#1 (43% utilization).
 
-
+Detailed timing info (MVM#1 on RTX2080Ti, MVM#2 on GTX980Ti)
 ~~~
 STATUS  0      0.69 %    [      690  /  100000  ]   [     2.305 us] LOAD IMAGE
 STATUS  1      6.35 %    [     6354  /  100000  ]   [    21.229 us] DARK SUBTRACT
@@ -85,14 +85,77 @@ STATUSM  10     23.81 %    [    23809  /  100000  ]   [    79.545 us] MODES TO D
 STATUSM  20      7.11 %    [     7108  /  100000  ]   [    23.748 us] ... WAITING FOR IMAGE imWFS0
 ~~~
 
-
-
-**The max compute loop speed for this configuration would be approximately 7 kHz**, at which point MVM#1 takes 100% of a single GPU.
+There is 97us extra time in the loop, for a 333us loop period. **The max compute loop speed for this configuration would be approximately 4.2 kHz**, at which point total frame wait time goes to 0.
 
 
 ## Splitting MVM#1 to multiple GPUs
 
-Same test setup as above, with MVM#1 split over multiple GPUs.
+Same test setup as above, with MVM#1 split over two RTX2080Ti GPUs.
+
+MVM#1 GPUs utilization
+
+    RTX2080Ti    27%
+    RTX2080Ti    27%
+
+
+Detailed timing:
+
+~~~
+STATUS  0      0.63 %    [      626  /  100000  ]   [     2.087 us] LOAD IMAGE
+STATUS  1      6.61 %    [     6613  /  100000  ]   [    22.050 us] DARK SUBTRACT
+STATUS  2      0.53 %    [      526  /  100000  ]   [     1.754 us] COMPUTE WFS IMAGE TOTAL
+STATUS  3      1.42 %    [     1418  /  100000  ]   [     4.728 us] NORMALIZE WFS IMAGE
+STATUS  4      1.51 %    [     1514  /  100000  ]   [     5.048 us] SUBTRACT REFERENCE
+STATUS  5      0.04 %    [       43  /  100000  ]   [     0.143 us] MULTIPLYING BY CONTROL MATRIX -> MODE VALUES : SETUP
+STATUS  6      0.04 %    [       38  /  100000  ]   [     0.127 us] START CONTROL MATRIX MULTIPLICATION: CHECK IF NEW CM EXISTS
+STATUS  7      0.03 %    [       27  /  100000  ]   [     0.090 us] CONTROL MATRIX MULT: CREATE COMPUTING THREADS
+STATUS  8     37.24 %    [    37242  /  100000  ]   [   124.177 us] CONTROL MATRIX MULT: WAIT FOR THREADS TO COMPLETE
+STATUS  9      0.47 %    [      474  /  100000  ]   [     1.580 us] CONTROL MATRIX MULT: COMBINE TRHEADS RESULTS
+STATUS 10      1.39 %    [     1392  /  100000  ]   [     4.641 us] CONTROL MATRIX MULT: INCREMENT COUNTER AND EXIT FUNCTION
+STATUS 11      6.24 %    [     6240  /  100000  ]   [    20.806 us] MULTIPLYING BY GAINS
+STATUS 12      0.03 %    [       27  /  100000  ]   [     0.090 us] ENTER SET DM MODES
+STATUS 13      0.00 %    [        0  /  100000  ]   [     0.000 us] START DM MODES MATRIX MULTIPLICATION
+STATUS 14      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: CREATE COMPUTING THREADS
+STATUS 15      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: WAIT FOR THREADS TO COMPLETE
+STATUS 16      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: COMBINE TRHEADS RESULTS
+STATUS 17      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: INCREMENT COUNTER AND EXIT FUNCTION
+STATUS 18      0.08 %    [       76  /  100000  ]   [     0.253 us] LOG DATA
+STATUS 19      0.04 %    [       40  /  100000  ]   [     0.133 us] READING IMAGE
+STATUS 20     43.70 %    [    43704  /  100000  ]   [   145.723 us] ... WAITING FOR IMAGE
+
+          ----1--------2--------3--------4--------5--------6----
+                   wait im | ->GPU |     COMPUTE     |   ->CPU  
+          ------------------------------------------------------
+GPU  0  :    0.00 %  64.19 %   2.68 %   1.98 %  29.29 %   1.86 %
+GPU  1  :    0.00 %   0.00 %   0.00 %   0.00 %   0.00 %   0.00 %
+GPU  0  :   0.00 us 214.03 us  8.93 us  6.61 us 97.65 us  6.21 us
+GPU  1  :   0.00 us  0.00 us  0.00 us  0.00 us  0.00 us  0.00 us
+
+          ----1--------2--------3--------4--------5--------6----
+GPU  0  :    0.00 %   0.00 %   0.00 %   0.00 %   0.00 %   0.00 %
+GPU  1  :    0.00 %   0.00 %   0.00 %   0.00 %   0.00 %   0.00 %
+
+--------------- MODAL STRING -------------------------------------------------------------
+STATUSM   0      7.24 %    [     7238  /  100000  ]   [    24.134 us] DARK SUBTRACT
+STATUSM   1      1.86 %    [     1857  /  100000  ]   [     6.192 us] NORMALIZE
+STATUSM   2     42.31 %    [    42310  /  100000  ]   [   141.075 us] EXTRACT WFS MODES
+STATUSM   3      0.83 %    [      826  /  100000  ]   [     2.754 us] UPDATE CURRENT DM STATE
+STATUSM   4      0.04 %    [       39  /  100000  ]   [     0.130 us] MIX PREDICTION WITH CURRENT DM STATE
+STATUSM   5      1.56 %    [     1563  /  100000  ]   [     5.212 us] MODAL FILTERING / CLIPPING
+STATUSM   6      0.59 %    [      589  /  100000  ]   [     1.964 us] INTER-PROCESS LATENCY
+STATUSM  10     24.27 %    [    24271  /  100000  ]   [    80.927 us] MODES TO DM ACTUATORS (GPU)
+STATUSM  20     21.31 %    [    21307  /  100000  ]   [    71.044 us] ... WAITING FOR IMAGE imWFS0
+
+--------------- AUX MODAL STRING ---------------------------------------------------------
+STATUSM1  0      0.22 %    [      224  /  100000  ]   [     0.747 us] WRITING MODAL CORRECTION IN CIRCULAR BUFFER
+STATUSM1  1      0.28 %    [      283  /  100000  ]   [     0.944 us] COMPUTING TIME-DELAYED MODAL CORRECTION
+STATUSM1  2      0.02 %    [       24  /  100000  ]   [     0.080 us] COMPUTING TIME-DELAYED PREDICTED CORRECTION
+STATUSM1  3      0.56 %    [      556  /  100000  ]   [     1.854 us] COMPUTING OPEN LOOP WF
+STATUSM1  4      1.75 %    [     1750  /  100000  ]   [     5.835 us] COMPUTING TELEMETRY
+STATUSM1  5     97.16 %    [    97163  /  100000  ]   [   323.972 us] ... WAITING FOR INPUT
+~~~
+
+There is 145us extra time in the loop, for a 333us loop period. **The max compute loop speed for this configuration would be approximately 5.3 kHz**, at which point total frame wait time goes to 0.
 
 
 
