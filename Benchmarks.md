@@ -8,5 +8,21 @@ Test case:
 - GPU#1 performs MVM from sensors to modes:  [6827 x 1089] x [6827] -> [1089]  
 - GPU#2 performs MVM from modes to actuators: [1089 x 1833] x [1089] -> [1833]
 
+GPU#1 utilization
+
+    RTX2080Ti    43%
+    GTX1080Ti    65%
+    GTX980Ti     72%
+
+GPU#2 utilization
+
+    RTX2080Ti     9%
+    GTX1080Ti    12%
+    GTX980Ti     15%
+
+
+
+
+
 
 
