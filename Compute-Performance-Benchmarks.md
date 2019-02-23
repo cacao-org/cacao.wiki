@@ -1,6 +1,6 @@
 # Summary
 
-Test performed on SCExAO instrument mixed GPU/CPU system.
+Test performed Feb 2019 on SCExAO instrument mixed GPU/CPU system.
 
 Extreme-AO test: 3kHz, 14,400 sensors, 2000 actuators, 1089 control modes, modal control with pseudo-open loop reconstruction.
 
