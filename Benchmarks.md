@@ -40,16 +40,66 @@ CPU utilization (intel Xeon scalable 6140)
 
 The highest load is on the GPU performing MVM#1 (43% utilization).
 
+
+~~~
+STATUS  0      0.69 %    [      690  /  100000  ]   [     2.305 us] LOAD IMAGE
+STATUS  1      6.35 %    [     6354  /  100000  ]   [    21.229 us] DARK SUBTRACT
+STATUS  2      0.56 %    [      555  /  100000  ]   [     1.854 us] COMPUTE WFS IMAGE TOTAL
+STATUS  3      1.44 %    [     1437  /  100000  ]   [     4.801 us] NORMALIZE WFS IMAGE
+STATUS  4      1.59 %    [     1592  /  100000  ]   [     5.319 us] SUBTRACT REFERENCE
+STATUS  5      0.04 %    [       41  /  100000  ]   [     0.137 us] MULTIPLYING BY CONTROL MATRIX -> MODE VALUES : SETUP
+STATUS  6      0.03 %    [       26  /  100000  ]   [     0.087 us] START CONTROL MATRIX MULTIPLICATION: CHECK IF NEW CM EXISTS
+STATUS  7      0.02 %    [       17  /  100000  ]   [     0.057 us] CONTROL MATRIX MULT: CREATE COMPUTING THREADS
+STATUS  8     52.86 %    [    52859  /  100000  ]   [   176.601 us] CONTROL MATRIX MULT: WAIT FOR THREADS TO COMPLETE
+STATUS  9      0.40 %    [      403  /  100000  ]   [     1.346 us] CONTROL MATRIX MULT: COMBINE TRHEADS RESULTS
+STATUS 10      1.39 %    [     1385  /  100000  ]   [     4.627 us] CONTROL MATRIX MULT: INCREMENT COUNTER AND EXIT FUNCTION
+STATUS 11      6.18 %    [     6181  /  100000  ]   [    20.651 us] MULTIPLYING BY GAINS
+STATUS 12      0.02 %    [       20  /  100000  ]   [     0.067 us] ENTER SET DM MODES
+STATUS 13      0.00 %    [        0  /  100000  ]   [     0.000 us] START DM MODES MATRIX MULTIPLICATION
+STATUS 14      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: CREATE COMPUTING THREADS
+STATUS 15      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: WAIT FOR THREADS TO COMPLETE
+STATUS 16      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: COMBINE TRHEADS RESULTS
+STATUS 17      0.00 %    [        0  /  100000  ]   [     0.000 us] MATRIX MULT: INCREMENT COUNTER AND EXIT FUNCTION
+STATUS 18      0.04 %    [       38  /  100000  ]   [     0.127 us] LOG DATA
+STATUS 19      0.04 %    [       43  /  100000  ]   [     0.144 us] READING IMAGE
+STATUS 20     28.36 %    [    28359  /  100000  ]   [    94.747 us] ... WAITING FOR IMAGE
+
+          ----1--------2--------3--------4--------5--------6----
+                   wait im | ->GPU |     COMPUTE     |   ->CPU  
+          ------------------------------------------------------
+GPU  0  :    0.00 %  46.90 %   4.09 %   2.08 %  45.05 %   1.88 %
+GPU  0  :   0.00 us 156.70 us 13.66 us  6.95 us 150.53 us  6.26 us
+
+          ----1--------2--------3--------4--------5--------6----
+GPU  0  :    0.00 %   0.00 %   0.00 %   0.00 %   0.00 %   0.00 %
+
+--------------- MODAL STRING -------------------------------------------------------------
+STATUSM   0      7.00 %    [     6998  /  100000  ]   [    23.380 us] DARK SUBTRACT
+STATUSM   1      1.90 %    [     1900  /  100000  ]   [     6.348 us] NORMALIZE
+STATUSM   2     56.90 %    [    56904  /  100000  ]   [   190.115 us] EXTRACT WFS MODES
+STATUSM   3      0.92 %    [      919  /  100000  ]   [     3.070 us] UPDATE CURRENT DM STATE
+STATUSM   4      0.05 %    [       54  /  100000  ]   [     0.180 us] MIX PREDICTION WITH CURRENT DM STATE
+STATUSM   5      1.71 %    [     1713  /  100000  ]   [     5.723 us] MODAL FILTERING / CLIPPING
+STATUSM   6      0.59 %    [      595  /  100000  ]   [     1.988 us] INTER-PROCESS LATENCY
+STATUSM  10     23.81 %    [    23809  /  100000  ]   [    79.545 us] MODES TO DM ACTUATORS (GPU)
+STATUSM  20      7.11 %    [     7108  /  100000  ]   [    23.748 us] ... WAITING FOR IMAGE imWFS0
+~~~
+
+
+
 **The max compute loop speed for this configuration would be approximately 7 kHz**, at which point MVM#1 takes 100% of a single GPU.
 
 
 ## Splitting MVM#1 to multiple GPUs
 
+Same test setup as above, with MVM#1 split over multiple GPUs.
+
+
 
 
 ## Predictive Control: 500-modes, 16th order prediction
 
-In this test, the loop is running at 2kHz. A new predictive filter is computed every 200,000 measurements (100 sec). The data matrix size is 5GB (400x16x200000 elements, single precision). A single GPU performs the required SVD computation. The problem size is just below the memory limit for a RTX2018Ti GPU.
+In this test, the loop is running at 2kHz. A new predictive filter is computed every 200,000 measurements (100 sec). The data matrix size is 5GB (400x16x200000 elements, single precision). A single GPU performs the required data matrix pseudo-inverse computation. The problem size is just below the memory limit for a RTX2018Ti GPU.
 
     Time to accumulate new data matrix               :  100 sec
     Total predictive filter compute + update time    :   26 sec
