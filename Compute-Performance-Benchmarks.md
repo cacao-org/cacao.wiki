@@ -4,7 +4,7 @@ Test performed Feb 2019 on SCExAO instrument mixed GPU/CPU system.
 
 Extreme-AO test: 3kHz, 14,400 sensors, 2000 actuators, 1089 control modes, modal control with pseudo-open loop reconstruction.
 
-**ExAO loop can run at 4.3 kHz (2 GPUs total), or 5.2 kHz (4 GPUs total).**
+**ExAO loop can run at 4.3 kHz (2 GPUs total), or 5.2 kHz (3 GPUs total).**
 
 **At 2kHz loop speed, a 16-step/400 modes predictive control can be updated every 100 sec with a 26 sec filter compute time.** 
 
