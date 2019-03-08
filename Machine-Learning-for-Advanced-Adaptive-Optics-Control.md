@@ -58,4 +58,7 @@ Machine learning techniques should be able optimally combine multiple measuremen
 
 # Real-time PSF estimation
 
+In some applications, knowledge of the point spread function (PSF) is essential. For example, a high contrast imaging system will seek to identify faint exoplanet images within a much brighter PSF. The AO system's WFS telemetry streams contain valuable information to estimate the focal plane PSF, as they record the WF errors that create PSF imperfections.
+
+Non-linear machine learning approaches are particularly well suited to address this challenge.
 
