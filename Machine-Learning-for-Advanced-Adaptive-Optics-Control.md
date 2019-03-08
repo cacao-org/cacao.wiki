@@ -15,6 +15,15 @@ Conventional AO systems require a response matrix (RM), also referred to as a in
 
 While much of cacao is built around this conventional AO control framework, more advanced control schemes should yield significant performance gains. Consequently, cacao is build to support further development in these areas. This page describes such modes and how they may be implemented. Much of this is at the early R&D stage and has not made it into the source code yet. 
 
+cacao supports development of advanced wavefront control approach by:
+
+- Providing real-time read/write access to all raw data and telemetry streams
+- Providing real-time pseudo-open loop reconstruction
+- Adopting a modular software design where additional compute processes can be deployed 
+
+
+***
+
 
 # On-the-fly Calibration
 
@@ -23,11 +32,13 @@ Pre-calibration is often inaccurate: the WFS response (RM) may depend on continu
 cacao supports on-the-fly calibration by use of multiple DM channels, as if the user could control multiple independent DMs. Every time one of the DM channels is modified, they are all added prior to sending the command to the physical DM. This allows AO loop control to write on one DM channel while another channel is used to measure the RM. With good timing calibration, the DM modulation required to acquire a RM can also be sent very rapidly to minimize the contribution of residual atmospheric turbulence to the RM, and so that a new RM can be quickly measured.
 
 
-# Predictive Control and Self-Calibration
+***
 
-## Predictive Control
+# Predictive Control 
 
 
+
+***
 
 # Sensor Fusion
 
