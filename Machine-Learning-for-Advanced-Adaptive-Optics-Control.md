@@ -13,8 +13,15 @@ Conventional AO systems require a response matrix (RM), also referred to as a in
 
 ***
 
-While much of cacao is built around this conventional AO control framework, 
+While much of cacao is built around this conventional AO control framework, more advanced control schemes should yield significant performance gains. Consequently, cacao is build to support further development in these areas. This page describes such modes and how they may be implemented. Much of this is at the early R&D stage and has not made it into the source code yet. 
 
 
 # Predictive Control and Self-Calibration
+
+
+# Sensor Fusion
+
+
+# Real-time PSF estimation
+
 
