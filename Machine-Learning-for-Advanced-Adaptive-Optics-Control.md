@@ -13,12 +13,15 @@ Conventional AO systems require a response matrix (RM), also referred to as a in
 
 ***
 
+# cacao architecture
+
 While much of cacao is built around this conventional AO control framework, more advanced control schemes should yield significant performance gains. Consequently, cacao is build to support further development in these areas. This page describes such modes and how they may be implemented. Much of this is at the early R&D stage and has not made it into the source code yet. 
 
 cacao supports development of advanced wavefront control approach by:
 
 - Providing real-time read/write access to all raw data and telemetry streams
 - Providing real-time pseudo-open loop reconstruction
+- Providing accurate timing information
 - Adopting a modular software design where additional compute processes can be deployed 
 
 
@@ -36,12 +39,22 @@ cacao supports on-the-fly calibration by use of multiple DM channels, as if the 
 
 # Predictive Control 
 
+Predictive control addresses the time lag and WFS noise error terms that often dominate residual wavefront errors in conventional AO systems. 
 
+cacao includes a linear predictive control module based on the empirical orthogonal functions (EOFs) framework. Recent open-loop telemetry is processed to identify dominant spatial and temporal modes. Once these modes are identified, real-time telemetry is projected onto these modes to predict the future wavefront state.
+
+The technique is purely empirical and does not require input parameters, so it can operate in the background without user supervision.
 
 ***
 
 # Sensor Fusion
 
+Modern AO systems often include multiple WFSs. For example, a laser tomography AO (LTAO) system has several laser guide stars and corresponding WFSs. An extreme-AO (ExAO) system may deploy sensors at multiple wavelengths to increase sensitivity and track chromatic terms.
+
+Machine learning techniques should be able optimally combine multiple measurements in such systems. If a "truth" WFS is available, the EOF approach may be applicable.  
+
+
+***
 
 # Real-time PSF estimation
 
