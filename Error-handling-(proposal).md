@@ -1,6 +1,6 @@
 This page will be moved to documentation when finalized
 
-Inspired from (these recommendations)[https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87151977], and (this presentation)[https://resources.sei.cmu.edu/asset_files/Presentation/2016_017_101_484207.pdf].
+Inspired from [these recommendations](https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87151977), and [this presentation](https://resources.sei.cmu.edu/asset_files/Presentation/2016_017_101_484207.pdf).
 
 # Function Return Values
 
@@ -17,14 +17,14 @@ As a general practice, we should return an success or error code when possible, 
 
 In-band error indicators are bad practice (see links above) and should be avoided whenever possible. One issue with this option is that is makes it impossible to adopt a standard error code shared by all/most function, as a "useful" value is a per-function concept.
 
-Using EXIT_SUCCESS and EXIT_FAILURE for anything else than calls to the exit() function or the return from main() is (bad practice)[https://stackoverflow.com/questions/44018554/using-exit-success-failure-as-api-return-value], and does not allow for fine-grained error checking.
+Using EXIT_SUCCESS and EXIT_FAILURE for anything else than calls to the exit() function or the return from main() is [bad practice](https://stackoverflow.com/questions/44018554/using-exit-success-failure-as-api-return-value), and does not allow for fine-grained error checking.
 
 I propose the following guidelines.
 
 ## Whenever practical, function return error code, and results is returned by pointer
 
 The function should return a value of type errno_t.
-See examples and guidelines (here)[https://wiki.sei.cmu.edu/confluence/display/c/ERR02-C.+Avoid+in-band+error+indicators]
+See examples and guidelines [here](https://wiki.sei.cmu.edu/confluence/display/c/ERR02-C.+Avoid+in-band+error+indicators)
 
 ~~~
 errno_t myfunction(int *returnval);
