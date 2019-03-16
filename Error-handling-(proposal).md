@@ -30,6 +30,14 @@ See examples and guidelines [here](https://wiki.sei.cmu.edu/confluence/display/c
 errno_t myfunction(int *returnval);
 ~~~
 
+Note that errno_t is part of C11's annex K, so it may not be supported by all compiles. Add the following code 
+
+~~~
+#ifndef __STDC_LIB_EXT1__
+typedef int errno_t;
+#endif
+~~~
+
 Functions that return an error code would be clearly identified by the errno_t return type:
 
 ~~~
