@@ -1,6 +1,6 @@
 This page will be moved to documentation when finalized
 
-Inspired from [these recommendations](https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87151977), and [this presentation](https://resources.sei.cmu.edu/asset_files/Presentation/2016_017_101_484207.pdf).
+Inspired from (these recommendations)[https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87151977], and (this presentation)[https://resources.sei.cmu.edu/asset_files/Presentation/2016_017_101_484207.pdf].
 
 # Function Return Values
 
