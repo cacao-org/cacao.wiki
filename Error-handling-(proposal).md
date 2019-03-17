@@ -21,7 +21,7 @@ Using EXIT_SUCCESS and EXIT_FAILURE for anything else than calls to the exit() f
 
 I propose the following guidelines.
 
-## Whenever practical, function return error code, and results is returned by pointer
+## Whenever practical: function should return error code, and computation results should returned by pointer
 
 The function should return a value of type errno_t.
 See examples and guidelines [here](https://wiki.sei.cmu.edu/confluence/display/c/ERR02-C.+Avoid+in-band+error+indicators)
