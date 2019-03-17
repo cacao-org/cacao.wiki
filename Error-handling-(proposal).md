@@ -50,9 +50,9 @@ float   computecosine_returnserrc(float inputval);                     // return
 Error codes should be included in CLIcore.h, as follows:
 
 ~~~
-#define ERRCODE_SUCESS        0 
-#define ERRCODE_FAILURE       1   // generic error code
-#define ERRCODE_MISSINGFILE   2  
+#define RETURN_SUCESS        0 
+#define RETURN_FAILURE       1   // generic error code
+#define RETURN_MISSINGFILE   2  
 ~~~
 
 
