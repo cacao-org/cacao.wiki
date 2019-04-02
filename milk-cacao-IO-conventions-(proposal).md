@@ -24,6 +24,15 @@ will create the fifo file specified by the -f option. To change parameter value,
 
 If/when fpsCTRL is running, it will receive and process the command.
 
+## Running multiple, separate instances of cacao
+
+By default, if the -f option is not included, the fifo will be automatically created as:
+
+    $MILK_SHM_DIR/fpsCTRL.cmd.fifo
+
+Where the environment variable MILK_SHM_DIR specifies the location of all shared memory and temporary files. This convention ensures that multiple instances of cacao can run on the same machine without interference, provided that they use different MILK_SHM_DIR directories. data is firewalled between the instances, allowing even incompatible versions of cacao/milk to run on the same computer.
+
+
 
 
 
