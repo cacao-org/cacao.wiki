@@ -13,3 +13,17 @@ The proposed new scheme will rely on the function parameter structure (fps) fram
 There is already a self-building TUI to interact (visually) with function parameters: fpsCTRL. The fpsCTRL TUI allows user to view and change parameters interactively by navigating through the fps entries. 
 
 ## fifo 
+
+Upon startup, fpsCTRL will create a fifo through which fps entries can be modified. For example:
+
+    fpsCTRL -f /milk/shm/fpsCTRL.fifo
+
+will create the fifo file specified by the -f option. To change parameter value, user can send a string to the fifo:
+
+    echo "setval aoloop0.gain 0.2" > /milk/shm/fpsCTRL.fifo
+
+If/when fpsCTRL is running, it will receive and process the command.
+
+
+
+
