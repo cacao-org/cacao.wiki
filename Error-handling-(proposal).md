@@ -2,24 +2,15 @@ This page will be moved to documentation when finalized
 
 Inspired from [these recommendations](https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87151977), and [this presentation](https://resources.sei.cmu.edu/asset_files/Presentation/2016_017_101_484207.pdf).
 
-# Function Return Values
+# Background
 
-We currently have inconsistent return values for functions. 
-
-- something useful (image ID, pointer)
-- a value that can either be a useful number (image ID) or indicate an error (-1). This is referred to as an In-Band Error Indicator.
-- integer value 0 
-- EXIT_SUCCESS or EXIT_FAILURE
-
-Each of the three options has its issues and advantages.
-
-As a general practice, we should return an success or error code when possible, but for small functions (example: cosine), we do need to maintain the first option (return result of the computation). 
+As a general practice, functions should success or error code when possible, but for small functions (example: computing a cosine), it is more convenient to return the result of the computation. 
 
 In-band error indicators are bad practice (see links above) and should be avoided whenever possible. One issue with this option is that is makes it impossible to adopt a standard error code shared by all/most function, as a "useful" value is a per-function concept.
 
 Using EXIT_SUCCESS and EXIT_FAILURE for anything else than calls to the exit() function or the return from main() is [bad practice](https://stackoverflow.com/questions/44018554/using-exit-success-failure-as-api-return-value), and does not allow for fine-grained error checking.
 
-I propose the following guidelines.
+We propose the following guidelines.
 
 ## Whenever practical: function should return error code, and computation results should returned by pointer
 
@@ -55,4 +46,26 @@ Error codes should be included in CLIcore.h, as follows:
 #define RETURN_MISSINGFILE   2  
 ~~~
 
+
+## Testing return value of standard functions
+
+A few examples are provided here.
+
+~~~
+count = fscanf(fp, "%d %d", int1, int2);
+if (count == EOF) {
+    if (ferror(fp)) {
+        perror("fscanf");
+    }
+    else {
+        fprintf(stderr, "Error: fscanf reached end of file, no matching characters, no matching failure\n");
+    }
+    return RETURN_FAILURE;
+}
+else if (count != 2) {
+    fprintf(stderr, "Error: fscanf successfully matched and assigned %i input items, 2 expected\n", count);
+    return RETURN_FAILURE;
+}
+~~~
+ 
 
