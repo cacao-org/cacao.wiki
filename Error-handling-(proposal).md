@@ -51,9 +51,12 @@ Error codes should be included in CLIcore.h, as follows:
 
 A few examples are provided here.
 
+### fscanf()
+
 ~~~
-count = fscanf(fp, "%d %d", int1, int2);
-if (count == EOF) {
+int fscanfcnt;
+fscanfcnt = fscanf(fp, "%d %d", int1, int2);
+if (fscanfcnt == EOF) {
     if (ferror(fp)) {
         perror("fscanf");
     }
@@ -62,8 +65,8 @@ if (count == EOF) {
     }
     return RETURN_FAILURE;
 }
-else if (count != 2) {
-    fprintf(stderr, "Error: fscanf successfully matched and assigned %i input items, 2 expected\n", count);
+else if (fscanfcnt != 2) {
+    fprintf(stderr, "Error: fscanf successfully matched and assigned %i input items, 2 expected\n", fscanfcnt);
     return RETURN_FAILURE;
 }
 ~~~
