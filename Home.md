@@ -7,6 +7,7 @@ cacao documentation is on : https://cacao-org.github.io/cacao/index.html
 - [Setting up a RTC system](https://github.com/cacao-org/cacao/wiki/Seeting-up-a-RTC-system)
 - [Measured Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
+Still can't find what you are looking for ? Post your question on the [RTCconfig chat](https://gitter.im/cacao-org/RTCconfig)
 
 ## Coding standards for developers
 
