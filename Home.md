@@ -17,4 +17,5 @@ Still can't find what you are looking for ? Post your question on the [RTCconfig
 - [IO conventions](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions-(proposal))
 - [loading data streams](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions-(proposal))
 
+Still can't find what you are looking for ? Post your question on the [codedev chat](https://gitter.im/cacao-org/codedev)
 
