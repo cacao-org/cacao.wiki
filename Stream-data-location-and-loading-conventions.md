@@ -11,3 +11,19 @@ A stream (= image stream) may reside in the following locations:
 
 Per convention, [LOCALMEM] is downstream and [CONFNAME] is upstream.
 
+# Loading policy
+
+The default policy is to first look for the stream in LOCALMEM, and proceed upstream until found.
+
+Once source location is found, the downstream locations are updated. For example: search[LOCALMEM]; search[SHAREMEM]; find[CONFFITS]->update[SHAREMEM]->update[LOCALMEM]
+
+ 
+
+# Scripts
+
+Important scripts (should be in PATH): 
+- milkstreamlink  : build sym link between streams
+- milkFits2shm    : smart loading/updating of FITS to SHM
+ 
+loading CONF to SHM must use script milkFits2shm
+
