@@ -1,0 +1,1 @@
+cacao provides a generic [config script](https://github.com/cacao-org/AOloopControl/blob/master/scripts/aocscripts/SystemConfig_generic) to setup a computer for high performance real-time operation.
