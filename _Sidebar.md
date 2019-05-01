@@ -11,4 +11,4 @@
 - [Debug practices](https://github.com/cacao-org/cacao/wiki/DEBUG-practices)
 - [Error handling](https://github.com/cacao-org/cacao/wiki/Error-handling-(proposal))
 - [IO conventions](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions-(proposal))
-- [loading data streams](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions-(proposal))
+- [loading data streams](https://github.com/cacao-org/cacao/wiki/Stream-data-location-and-loading-conventions)
