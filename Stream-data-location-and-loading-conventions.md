@@ -11,7 +11,7 @@ A stream (= image stream) may reside in the following locations:
 
 Per convention, [LOCALMEM] is downstream and [CONFNAME] is upstream.
 
-[Data policy](https://github.com/milk-org/CommandLineInterface/blob/dev/doc/Files/DefaultStreamDataLoadPolicy.png)
+[[https://github.com/milk-org/CommandLineInterface/blob/dev/doc/Files/DefaultStreamDataLoadPolicy.png]]
 
 # Loading policy
 
