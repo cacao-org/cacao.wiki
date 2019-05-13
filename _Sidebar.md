@@ -12,3 +12,7 @@
 - [Error handling](https://github.com/cacao-org/cacao/wiki/Error-handling-(proposal))
 - [IO conventions](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions-(proposal))
 - [loading data streams](https://github.com/cacao-org/cacao/wiki/Stream-data-location-and-loading-conventions)
+
+## Technical notes
+
+- [Advanced AO control](https://github.com/cacao-org/cacao/wiki/Future-Directions-for-Advanced-Adaptive-Optics-Control)
