@@ -21,7 +21,9 @@ Once source location is found, the downstream locations are updated. For example
 
  
 
-# Scripts
+# Implementation
+
+## Scripts
 
 Important scripts (should be in PATH): 
 - milkStreamLink  : build sym link between streams
@@ -29,3 +31,9 @@ Important scripts (should be in PATH):
  
 loading CONF to SHM must use script milkFits2shm
 
+~~~
+  Establishes a stream sym link from TARGET=<sourcestrem> to LINKNAME=<streamname>.
+  Reads conf/streamlink.<streamname>.name.txt to identify source stream.
+  - Create /milk/shm/<streamname>.im.shm that points to /<sourcestream>.im.shm
+  - Runs milk, connects to <streamname> and writes its size to ./conf/streamlink.<streamname>.imsize.txt
+~~~
