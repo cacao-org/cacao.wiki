@@ -24,7 +24,7 @@ Once source location is found, the downstream locations are updated. For example
 # Scripts
 
 Important scripts (should be in PATH): 
-- milkstreamlink  : build sym link between streams
+- milkStreamLink  : build sym link between streams
 - milkFits2shm    : smart loading/updating of FITS to SHM
  
 loading CONF to SHM must use script milkFits2shm
