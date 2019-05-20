@@ -40,6 +40,7 @@ On recent kernels:
     no_stf_barrier mds=off mitigations=off
 
 
+### Technical notes (kernel options)
 
 ~~~
         mitigations=
