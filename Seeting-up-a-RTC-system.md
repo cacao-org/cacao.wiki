@@ -1,18 +1,23 @@
 ## OS setup
 
-cacao runs under linux.
+cacao runs under linux on x86 systems.
 
 Consider the following kernel options
 
-- Disable Indirect Branch Restricted Speculation (ibrs)
-- Disable Indirect Branch Prediction Barriers (ibpb)
-- Disable Page Table Isolation (pti)
+- Disable Indirect Branch Restricted Speculation (noibrs)
+- Disable Indirect Branch Prediction Barriers (noibpb)
+- Disable Page Table Isolation (nopti)
+- Disable Spectre v1 mitigation (nospectre_v1)
+- Disable Spectre v2 mitigation (nospectre_v2)
 - Disable L1 Cache Flushing (l1tf)
-- Disable Microarchitectural Data Sampling (mds)
+- Disable speculative execution store bypass mitigation (nospec_store_bypass_disable)
+- Disable Store-buffer forwarding barrier (no_stf_barrier)
+- Disable Microarchitectural Data Sampling (mds=off)
 
 Notes and links:
 - [Mitigating the Performance Impact of Meltdown/Spectre Kernel Patches](https://www.wayoflinux.com/blog/meltdown-spectre-performance)
 - [L1 cache flushing](https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/L1TF)
+- [CVE-2018-3639](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-3639): Systems with microprocessors utilizing speculative execution and speculative execution of memory reads before the addresses of all prior memory writes are known may allow unauthorized disclosure of information to an attacker with local user access via a side-channel analysis, aka Speculative Store Bypass (SSB), Variant 4. 
 - [Microarchitectural Data Sampling](https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/MDS)
 
 
@@ -28,7 +33,11 @@ Some of the settings can be done at runtime. For example:
 
 Full recommended list:
 
-    noibrs noibpb nopti nospectre_v2 nospectre_v1 l1tf=off nospec_store_bypass_disable no_stf_barrier mds=off mitigations=off 
+    noibrs noibpb nopti nospectre_v2 nospectre_v1 l1tf=off nospec_store_bypass_disable no_stf_barrier mds=off 
+
+On recent kernels:
+
+    no_stf_barrier mds=off mitigations=off
 
 
 
