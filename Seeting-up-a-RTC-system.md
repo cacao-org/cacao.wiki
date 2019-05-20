@@ -10,7 +10,8 @@ Consider the following kernel options
 - Disable L1 Cache Flushing (l1tf)
 - Disable Microarchitectural Data Sampling (mds)
 
-Notes:
+Notes and links:
+- [Mitigating the Performance Impact of Meltdown/Spectre Kernel Patches](https://www.wayoflinux.com/blog/meltdown-spectre-performance)
 - [L1 cache flushing](https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/L1TF)
 - [Microarchitectural Data Sampling](https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/MDS)
 
