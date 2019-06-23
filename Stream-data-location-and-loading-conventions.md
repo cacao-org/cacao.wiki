@@ -4,8 +4,9 @@ This page describes conventions for stream data location.
 
 ## Directories
 
-Configuration data related to streams is in local directory ./conf
-Note that this is separate from parameters that are part of the function parameter structures, stored in directory ./fpsconf/ 
+Configuration data related to streams is in local directory ./conf.
+
+Parameters that are part of the function parameter structures, stored in directory ./fpsconf/ 
 
 ## Stream location
 
