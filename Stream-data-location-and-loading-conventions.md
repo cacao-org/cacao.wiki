@@ -6,8 +6,8 @@ A stream (= image stream) may reside in the following locations:
 
 - [LOCALMEM] local process memory 
 - [SHAREMEM] system shared memory .. which may itself be a link to another shared memory
-- [CONFFITS] fits file in conf: a file ./conf/shmim.<stream>.fits, which may itself be a link to another FITS file 
-- [CONFNAME] name of fits file configuration: a file ./conf/shmim.<stream>.fname.conf contains the name of the disk file to be loaded as the stream, relative to current running directory
+- [CONFFITS] fits file in conf: a file ./conf/shmim.streamname.fits, which may itself be a link to another FITS file 
+- [CONFNAME] name of fits file configuration: a file ./conf/shmim.streamname.fname.conf contains the name of the disk file to be loaded as the stream, relative to current running directory
 
 Per convention, [LOCALMEM] is downstream and [CONFNAME] is upstream.
 
@@ -27,10 +27,10 @@ Once source location is found, the downstream locations are updated. For example
 
 ### milkStreamLink  : build sym link between streams
 
-Establishes a stream sym link from TARGET=<sourcestrem> to LINKNAME=<streamname>.
-Reads conf/streamlink.<streamname>.name.txt to identify source stream.
-- Create /milk/shm/<streamname>.im.shm that points to /<sourcestream>.im.shm
-- Runs milk, connects to <streamname> and writes its size to ./conf/streamlink.<streamname>.imsize.txt
+Establishes a stream sym link from TARGET=sourcestream to LINKNAME=streamname.
+Reads conf/streamlink.streamname.name.txt to identify source stream.
+- Create /milk/shm/streamname.im.shm that points to /sourcestream.im.shm
+- Runs milk, connects to streamname and writes its size to ./conf/streamlink.streamname.imsize.txt
 
 ### milkFits2shm    : smart loading/updating of FITS to SHM
 
