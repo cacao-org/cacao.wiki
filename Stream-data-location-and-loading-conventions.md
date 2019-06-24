@@ -55,7 +55,14 @@ Two C functions provided to load FITS files from disk to shared memory, with siz
     long ysize,           // Y size
     float DefaultValue);
 
-    long AOloopControl_IOtools_3Dloadcreate_shmim(const char *name, const char *fname, long xsize, long ysize, long zsize, float DefaultValue)
+    long AOloopControl_IOtools_3Dloadcreate_shmim(
+    const char *name,
+    const char *fname,
+    long xsize,
+    long ysize,
+    long zsize,
+    float DefaultValue);
+
 
 
 
