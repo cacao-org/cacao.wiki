@@ -1,14 +1,14 @@
 This page describes conventions for stream data location.
 
-# Data location
+# 1. Data location
 
-## Directories
+## 1.1. Directories
 
 Configuration data related to streams is in local directory ./conf.
 
 Parameters that are part of the function parameter structures, stored in directory ./fpsconf/ 
 
-## Stream location
+## 1.2. Stream location
 
 A stream (= image stream) may reside in the following locations:
 
@@ -21,7 +21,7 @@ Per convention, [LOCALMEM] is downstream and [CONFNAME] is upstream.
 
 [[https://github.com/milk-org/CommandLineInterface/blob/dev/doc/Files/DefaultStreamDataLoadPolicy.png]]
 
-# Loading policy
+# 2. Loading policy
 
 The default policy is to first look for the stream in LOCALMEM, and proceed upstream until found.
 
@@ -29,9 +29,9 @@ Once source location is found, the downstream locations are updated. For example
 
  
 
-# Implementation
+# 3. Implementation
 
-## Scripts (should be in PATH)
+## 3.1. Scripts (should be in PATH)
 
 ### milkStreamLink  : build sym link between streams
 
@@ -43,3 +43,23 @@ Reads conf/streamlink.streamname.name.txt to identify source stream.
 ### milkFits2shm    : smart loading/updating of FITS to SHM
 
 loading CONF to SHM must use script milkFits2shm
+
+## 3.2. C functions
+
+	// Is present in local mem ?
+	// YES: goto (LOADFITS) 
+	// NO : Can read shared memory ?
+	//      YES: SHM size OK ?
+	//           YES: Load shared memory
+	//                go to (LOADFITS)
+	//           NO : Delete SHM, create new one with correct size [STATUS = 0]
+	//                goto (LOADFITS)
+	//      NO : Create new SHM with correct size [STATUS = 1]
+	//           goto (LOADFITS)
+	//
+	// (LOADFITS)
+	// Can load FITS ?
+	// YES: FITS size OK ?
+	//      YES: Load FITS and write to memory [STATUS = 2] 
+	//      NO : FITS image has wrong size-> do nothing [STATUS = 3]
+	// NO : exit, [STATUS = 4 or 5]
