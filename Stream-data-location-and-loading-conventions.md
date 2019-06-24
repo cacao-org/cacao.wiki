@@ -48,8 +48,17 @@ loading CONF to SHM must use script milkFits2shm
 
 Two C functions provided to load FITS files from disk to shared memory, with size testing:
 
-    long AOloopControl_IOtools_2Dloadcreate_shmim()
-    long AOloopControl_IOtools_3Dloadcreate_shmim()
+    long AOloopControl_IOtools_2Dloadcreate_shmim(
+    const char *name,     // stream name
+    const char *fname,    // file name
+    long xsize,           // X size
+    long ysize,           // Y size
+    float DefaultValue);
+
+    long AOloopControl_IOtools_3Dloadcreate_shmim(const char *name, const char *fname, long xsize, long ysize, long zsize, float DefaultValue)
+
+
+
 
 The logic implemented is :
 
