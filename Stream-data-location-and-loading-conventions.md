@@ -44,7 +44,14 @@ Reads conf/streamlink.streamname.name.txt to identify source stream.
 
 loading CONF to SHM must use script milkFits2shm
 
-## 3.2. C functions
+## 3.2. FITS loading C functions
+
+Two C functions provided to load FITS files from disk to shared memory, with size testing:
+
+    long AOloopControl_IOtools_2Dloadcreate_shmim()
+    long AOloopControl_IOtools_3Dloadcreate_shmim()
+
+The logic implemented is :
 
 	// Is present in local mem ?
 	// YES: goto (LOADFITS) 
