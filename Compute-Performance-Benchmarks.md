@@ -174,7 +174,7 @@ There is 145us extra time in the loop, for a 333us loop period. **The max comput
 
 ## Predictive Control: 500-modes, 16th order prediction
 
-In this test, the loop is running at 2kHz. A new predictive filter is computed every 200,000 measurements (100 sec). The data matrix size is 5GB (400x16x200000 elements, single precision). A single GPU performs the required data matrix pseudo-inverse computation. The problem size is just below the memory limit for a RTX2018Ti GPU.
+In this test, the loop is running at 2kHz. A new predictive filter is computed every 200,000 measurements (100 sec). The data matrix size is 5GB (400x16x200000 elements, single precision). A single GPU performs the required data matrix pseudo-inverse computation. The problem size is just below the memory limit for a RTX2080Ti GPU.
 
     Time to accumulate new data matrix               :  100 sec
     Total predictive filter compute + update time    :   26 sec
