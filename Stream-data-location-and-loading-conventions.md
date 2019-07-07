@@ -47,11 +47,20 @@ loading CONF to SHM must use script milkFits2shm
 
 ## 3.2. Stream loading C function (does not check size)
 
+The C function loads stream according to flag settings.
+
     long COREMOD_IOFITS_LoadMemStream(
     const char *sname,
     uint64_t streamflag,
     int *imLOC);
 
+Upon completion, imLOC can have one of five values:
+
+   -1: FAILURE TO LOAD
+    1: STREAM_LOAD_SOURCE_LOCALMEM
+    2: STREAM_LOAD_SOURCE_SHAREMEM
+    3: STREAM_LOAD_SOURCE_CONFFITS
+    4: STREAM_LOAD_SOURCE_CONFNAME
 
 
 
