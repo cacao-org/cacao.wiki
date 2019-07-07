@@ -56,11 +56,13 @@ The C function loads stream according to flag settings.
 
 Upon completion, imLOC can have one of five values:
 
-   -1: FAILURE TO LOAD
-    1: STREAM_LOAD_SOURCE_LOCALMEM
-    2: STREAM_LOAD_SOURCE_SHAREMEM
-    3: STREAM_LOAD_SOURCE_CONFFITS
-    4: STREAM_LOAD_SOURCE_CONFNAME
+
+    #define STREAM_LOAD_SOURCE_FAILURE  -1
+    #define STREAM_LOAD_SOURCE_LOCALMEM  1
+    #define STREAM_LOAD_SOURCE_SHAREMEM  2
+    #define STREAM_LOAD_SOURCE_CONFFITS  3
+    #define STREAM_LOAD_SOURCE_CONFNAME  4
+
 
 
 
