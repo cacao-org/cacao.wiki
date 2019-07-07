@@ -44,7 +44,18 @@ Reads conf/streamlink.streamname.name.txt to identify source stream.
 
 loading CONF to SHM must use script milkFits2shm
 
-## 3.2. FITS loading C functions (checks size)
+
+## 3.2. Stream loading C function (does not check size)
+
+    long COREMOD_IOFITS_LoadMemStream(
+    const char *sname,
+    uint64_t streamflag,
+    int *imLOC);
+
+
+
+
+## 3.3. FITS loading C functions (checks size)
 
 Two C functions provided to load FITS files from disk to shared memory, with size testing:
 
