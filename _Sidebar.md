@@ -1,7 +1,7 @@
 
 ## Real-time performance
 
-- [OS install](https://github.com/cacao-org/cacao/wiki/OS-install)
+- [OS install](https://github.com/cacao-org/cacao/wiki/OS-install-(ubuntu))
 - [Setting up a RTC system](https://github.com/cacao-org/cacao/wiki/Seeting-up-a-RTC-system)
 - [Measured Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
