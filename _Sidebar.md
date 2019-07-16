@@ -3,6 +3,7 @@
 
 - [Real-Time OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [RTC Performance Tuning](https://github.com/cacao-org/cacao/wiki/RTC-system-performance)
+- [System Latency](https://github.com/cacao-org/cacao/wiki/System-Latency-OS)
 - [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
 
