@@ -553,3 +553,9 @@ Using following script to change to/from "performance"
 echo "$1" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
+# No load
+![alt text](latencyfigs/latencyplot.0010.0.png "Latency")
+
+# Heavy load
+
+![alt text](latencyfigs/latencyplot.0010.1.png "Latency")
