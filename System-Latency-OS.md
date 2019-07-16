@@ -484,13 +484,13 @@ sudo cpupower monitor
 ```
 
 
-# No load
+### No load
 
 ![alt text](latencyfigs/latencyplot.0005.0.png "Latency")
 
 
 
-# Heavy load
+### Heavy load
 
 ```
 sudo cpupower monitor
@@ -553,9 +553,11 @@ Using following script to change to/from "performance"
 echo "$1" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-# No load
+### No load
 ![alt text](latencyfigs/latencyplot.0010.0.png "Latency")
 
-# Heavy load
+### Heavy load
 
 ![alt text](latencyfigs/latencyplot.0010.1.png "Latency")
+
+
