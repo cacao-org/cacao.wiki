@@ -1,5 +1,5 @@
 
-## Real-time performance
+## System setup and performance
 
 - [Real-Time OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [RTC Performance Tuning](https://github.com/cacao-org/cacao/wiki/RTC-system-performance)
