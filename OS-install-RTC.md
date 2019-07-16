@@ -1,12 +1,12 @@
-# Introduction
+# 1. OS Install - Introduction
 
-## Overview
+## 1.1. Overview
 
 We recommend using a real-time (RT) Linux kernel for optimal performance, although any recent Linux OS will work well with cacao.
 
 This page describes RT linux installation for Ubuntu distribution. The page is updated from time to time to keep up with recent kernel versions.
 
-## Key elements
+## 1.2. Key elements
 
 The following elements will be installed on the system:
 
@@ -27,7 +27,7 @@ Try to keep the kernel version in the distribution and the kernel you willl comp
 
 ---
 
-# Install defaut OS
+# 2. Install defaut OS
 
 **NOTE: Instruction for [Ubuntu 19.04 server](https://ubuntu.com/download/server)**
 
@@ -56,9 +56,9 @@ Install, and reboot.
     #> Linux scexaortc 5.0.0-20-generic #21-Ubuntu SMP Mon Jun 24 09:32:09 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
 
 
-# Real-time Kernel
+# 3. Real-time Kernel
 
-## Grub config
+## 3.1. Grub config
 
 Before installing new kernel, enable grub screen.
 Change GRUB_TIMEOUT to 10 in /etc/default/grub (sudo needed):
@@ -94,7 +94,7 @@ See these links:
 
 
 
-## Getting the sources
+## 3.2. Getting the sources
 
 Get latest kernel (5.2.1), found on https://www.kernel.org/:
 
@@ -105,14 +105,14 @@ And the corresponding patch, found on https://wiki.linuxfoundation.org/realtime/
     wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.2/patch-5.2-rt1.tar.xz
 
 
-## Patching the kernel
+## 3.3. Patching the kernel
 
 Unpack the archives and patch the Linux kernel:
 
     xz -cd linux-5.2.1.tar.xz | tar xvf -
     xzcat ../patch-5.2-rt1.patch.xz | patch -p1
 
-## Kernel compilation
+## 3.4. Kernel compilation
 
 Pre-requisites to compile kernel:
 
@@ -127,12 +127,25 @@ There are many ways to go about doing this.
 An easy and straightforward way to do this is to first copy your existing kernel config file and then use ‘menuconfig’ to make changes (if necessary). This is the fastest way to do it and probably, the safest.
 
 
-    cp /boot/config-$(uname -r) .config  
+    cp /boot/config-$(uname -r) .config 
     make menuconfig
     make -j 20
     sudo make modules_install -j 8
     sudo make install
 
 
+## 3.5. Reboot
+
+Once the kernel and its modules are compiled and installed, we want to be using the new kernel the next time we boot up.
+For this to happen, we need to use the following command:
+
+    sudo update-initramfs -c -k  $(uname -r) 
+
+
+Then, use the following command, which automatically looks for the kernels present in the /boot folder and adds them to the grub’s config file.
+
+    sudo update-grub 
+
+Now, restart the system and you should see that the new kernel is added to the boot loader entries.
 
 

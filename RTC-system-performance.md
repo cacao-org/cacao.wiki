@@ -1,6 +1,65 @@
-## OS setup
+# 1. OS Performance Setup - Introduction
 
 cacao runs under linux on x86 systems.
+
+
+# 2. Performance tuning tools
+
+## 2.1. Turbo Boost (INTEL CPUs)
+
+Install packages:
+
+    sudo apt-get install linux-tools-common linux-tools-generic
+    sudo apt install linux-tools-4.18.0-25-lowlatency
+    sudo modprobe msr
+    sudo depmod -a
+
+To check current CPU clock speed:
+
+    sudo turbostat 
+
+Set CPU frequency to maximize performance:
+
+    sudo cpupower frequency-set --governor performance
+
+
+## 2.2. CPU latency
+
+Install C program setlatency
+
+
+## 2.3. Testing latency
+
+Install rt-tests
+
+    cd ~/src
+    git clone git://git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git
+    cd rt-test
+    git checkout -b stable/v1.0 origin/stable/v1.0
+    sudo apt-get install build-essential libnuma-dev
+    make
+
+To view results on local computer, install:
+
+    sudo apt install imagemagick-6.q16 gnuplot
+
+Create sym link :
+
+    sudo ln -s /home/scexao/src/rt-tests/cyclictest /usr/local/bin/
+
+
+
+# 3. Runtime system configuration script
+
+cacao provides a generic [config script](https://github.com/cacao-org/AOloopControl/blob/master/scripts/aocscripts/SystemConfig_generic) to setup a computer for high performance real-time operation. The script will need to be edited to match your system configuration and contains notes to help you do so. Please read notes and adapt script before running it. 
+
+
+
+
+
+
+
+# 4. Misc Notes
 
 Consider the following kernel options
 
@@ -98,8 +157,5 @@ On recent kernels:
 
 
 
-## Runtime system configuration script
-
-cacao provides a generic [config script](https://github.com/cacao-org/AOloopControl/blob/master/scripts/aocscripts/SystemConfig_generic) to setup a computer for high performance real-time operation. The script will need to be edited to match your system configuration and contains notes to help you do so. Please read notes and adapt script before running it. 
 
 

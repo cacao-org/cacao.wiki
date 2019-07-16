@@ -1,9 +1,9 @@
 
 ## Real-time performance
 
-- [OS install](https://github.com/cacao-org/cacao/wiki/OS-install-(ubuntu))
-- [Setting up a RTC system](https://github.com/cacao-org/cacao/wiki/Seeting-up-a-RTC-system)
-- [Measured Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
+- [RealTime OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
+- [RTC system Performance](https://github.com/cacao-org/cacao/wiki/RTC-system-performance)
+- [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
 
 ## Coding standards for developers
