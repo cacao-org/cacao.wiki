@@ -1,10 +1,13 @@
+[Home](Home)
+
 
 ## System setup and performance
 
 - [Real-Time OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [OS Performance Tuning](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
-- [System Latency (kernel 4.18 lowlatency)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-4.18.0-25-lowlatency)
-- [System Latency (realtime kernel 5.2.1)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.2.1-rt1)
+- OS latency benchmarks:
+	- [kernel 4.18 lowlatency](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-4.18.0-25-lowlatency)
+	- [kernel 5.2.1 realtime](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.2.1-rt1)
 - [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
 
