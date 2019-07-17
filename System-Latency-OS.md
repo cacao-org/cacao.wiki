@@ -1,6 +1,13 @@
 # Tools
 
+Latency tests use rt-tests' cyclictest to depoy as many threads as there are cores. Stress tests (heavy load) use stress-ng.
+Test script is in bin directory:
 
+    runtestrt XXXX Y
+    # XXXX: test index. Output fies will containt this index
+    # Y stress mode. 0: no stress. 1: stress
+
+Note that this is an extreme test case where all cores are occupied and there is no "idle" compute resource where pthreads can go. Typical performance for a cacao setup should be significanty better.
 
 
 # Kernel 4.18.0-25-lowlatency
@@ -18,6 +25,7 @@ Turbo mode -> Enabled
 CPU flex Ratio Override -> Enabled
 CPU core Flex Ratio -> 37
 ```
+
 
 ### No load
 
@@ -557,7 +565,13 @@ echo "$1" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ![alt text](latencyfigs/latencyplot.0010.0.png "Latency")
 
 ### Heavy load
-
 ![alt text](latencyfigs/latencyplot.0010.1.png "Latency")
 
 
+## 30 threads (instead of 36)
+
+### No load
+![alt text](latencyfigs/latencyplot.0011.0.png "Latency")
+
+### Heavy load
+![alt text](latencyfigs/latencyplot.0011.1.png "Latency")
