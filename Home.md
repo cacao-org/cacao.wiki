@@ -2,7 +2,7 @@
 
 - [Real-Time OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [OS Performance Tuning](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
-- Real-time OS Benchmarking:
+- Real-time OS Benchmarks:
 	- [System Latency (kernel 4.18 lowlatency)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-4.18.0-25-lowlatency)
 	- [System Latency (kernel 5.2.1 realtime)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.2.1-rt1)
 

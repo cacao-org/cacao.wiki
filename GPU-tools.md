@@ -1,9 +1,9 @@
 
-# GPU tools
 
-## 1. NVIDIA driver
 
-### 1.1. Blacklist Nvidia nouveau driver
+# 1. NVIDIA driver
+
+## 1.1. Blacklist Nvidia nouveau driver
 
     echo blacklist nouveau > /etc/modprobe.d/blacklist-nvidia-nouveau.conf
     echo options nouveau modeset=0 >> /etc/modprobe.d/blacklist-nvidia-nouveau.conf
@@ -21,7 +21,7 @@ Regenerate initramfs:
     
 Then reboot.
 
-### 1.2. Install driver
+## 1.2. Install driver
 
     cd $HOME
     mkdir -p soft
@@ -43,9 +43,9 @@ If prompted, answer as follows:
 
 
 
-## 2. CUDA 
+# 2. CUDA 
 
-### 2.1. Install
+## 2.1. Install
 
     cd ${HOME}/soft
     wget https://developer.nvidia.com/compute/cuda/10.1/Prod/local_installers/cuda_10.1.168_418.67_linux.run
@@ -68,7 +68,7 @@ export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/cuda-10.1/lib64
 Note: To uninstall the CUDA Toolkit, run the uninstall script in /usr/local/cuda-10.q/bin
 
 
-### 2.2. Test
+## 2.2. Test
 
 Check CUBLAS performance
 
@@ -98,7 +98,7 @@ NOTE: To run graphics examples:
     sudo apt-get install libglu1-mesa libxi-dev libxmu-dev libglu1-mesa-dev freeglut3 freeglut3-dev
 
 
-## 3. MAGMA
+# 3. MAGMA
 
 Install OpenBLAS, LAPACK, and gfortran:
 
@@ -106,6 +106,7 @@ Install OpenBLAS, LAPACK, and gfortran:
     sudo apt-get install liblapack-dev
     sudo apt install gfortran
 
+Select the compute capability for GPU(s) installed on your system. See table below for examples.
 
 GPU | Compute capability   | Architecture
 ------|-----------------------------------|---------------
