@@ -26,17 +26,34 @@ Using following script to change to/from "performance"
 echo "$1" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-### No load
+### No load - performance
 ![alt text](latencyfigs/latencyplot.0010.0.png "Latency")
 
-### Heavy load
+### Heavy load - performance
 ![alt text](latencyfigs/latencyplot.0010.1.png "Latency")
+
+
+### No load - performance + setlatency 0 
+![alt text](latencyfigs/latencyplot.0013.0.png "Latency")
+
+### Heavy load - performance + setlatency 0
+![alt text](latencyfigs/latencyplot.0013.1.png "Latency")
+
+
+
+
 
 
 ## 30 threads (instead of 36)
 
-### No load
+### No load - performance
 ![alt text](latencyfigs/latencyplot.0011.0.png "Latency")
 
-### Heavy load
+### Heavy load - performance
 ![alt text](latencyfigs/latencyplot.0011.1.png "Latency")
+
+### No load - performance, no memory locking
+![alt text](latencyfigs/latencyplot.0012.0.png "Latency")
+
+### Heavy load - performance, no memory locking
+![alt text](latencyfigs/latencyplot.0012.1.png "Latency")
