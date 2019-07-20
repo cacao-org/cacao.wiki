@@ -1,5 +1,14 @@
 
 
+These instructions are for system configuration:
+
+```
+Ubuntu 19.04 (Server)
+Linux scexaortc 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+```
+Steps and commands may vary for other configurations.
+
+
 
 # 1. NVIDIA driver
 
@@ -133,6 +142,49 @@ Install magma:
 export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
 ```
+
+# 4. Tensorflow (optional)
+
+
+## Anaconda
+
+Get the link to the latest installer bash script from https://www.anaconda.com/distribution:
+
+    cd ${HOME}/soft
+    wget https://repo.anaconda.com/archive/Anaconda3-2019.03-Linux-x86_64.sh
+    bash Anaconda3-2019.03-Linux-x86_64.sh
+    # Accept the default install directory, and say ok to running conda init
+    # Restart terminal
+    # By default, anaconda puts the environment name in the shell prompt. To disable this, do
+    conda config --set changeps1 False
+
+
+## Tensorflow
+
+Set up for tensorflow. now super easy thanks to conda!
+
+    # Make sure CUDA and NVIDIA drivers are already installed
+    # Make a new conda environment containing Tensorflow for GPU
+    conda create --name tf_gpu tensorflow-gpu
+    
+Activate the new environment:
+
+    conda activate tf_gpu
+        
+ Note - to activate it and go back to the base environment, do
+ 
+     conda deactivate
+    
+While in the environment, install other useful packages, e.g.
+    
+    conda install astropy matplotlib keras ipython
+    
+Test the installation - within python, do:
+    
+    sess = tf.Session(config=tf.ConfigProto(log_device_placement=True))
+ 
+ and check it sees all the devices.
+
 
 
 
