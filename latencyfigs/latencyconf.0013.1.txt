@@ -1,0 +1,7 @@
+Linux scexaortc 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+36 cores
+LOOPS = 3000000
+MLOCK = 1
+INTV  = 200
+PRIO  = 90
+setlatency 0
