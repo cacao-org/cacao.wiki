@@ -1,21 +1,33 @@
-This page describes current and future directions for cacao development. The current software implements "conventional" linear control, as described below. Some more advanced features are implemented, and others will require additional work.
+This page describes several current and future directions for AO development. The current cacao software implements "conventional" linear control, as described below. More advanced features will be implemented.
 
-# Conventional AO control
+Key challenges requiring new tools/approaches include:
 
-Conventional AO control is **linear** and relies on **pre-calibration**.
+- Deriving calibration on-the-fly
+- Predictive control
+- Sensor Fusion
+- Real-time PSF estimation
+- Focal plane wavefront control
 
-## Linearity
-
-In conventional adaptive optics (AO) control, most of the processing steps are linear. For example, input wavefront sensor (WFS) measurements are multiplied by a control matrix to yield wavefront mode coefficients, which are in turn multiplied by another matrix to yield deformable mirror (DM) commands.
-
-## Pre-Calibration
-
-Conventional AO systems require a response matrix (RM), also referred to as a interaction matrix, to be acquired prior to running the control loop. The RM is acquired or computed as part of the system calibration, and is then used to compute the control matrix (CM) linking input WFS measurements to output commands.
 
 
 ***
 
-# Building blocks / tools for advanced AO control directions
+# 1. Introduction
+
+## 1.1. Conventional AO control
+
+Conventional AO control is **linear** and relies on **pre-calibration**.
+
+### Linearity
+
+In conventional adaptive optics (AO) control, most of the processing steps are linear. For example, input wavefront sensor (WFS) measurements are multiplied by a control matrix to yield wavefront mode coefficients, which are in turn multiplied by another matrix to yield deformable mirror (DM) commands.
+
+### Pre-Calibration
+
+Conventional AO systems require a response matrix (RM), also referred to as a interaction matrix, to be acquired prior to running the control loop. The RM is acquired or computed as part of the system calibration, and is then used to compute the control matrix (CM) linking input WFS measurements to output commands.
+
+
+## 1.2. Supporting future R&D in advanced AO control
 
 While much of cacao is built around this conventional AO control framework, more advanced control schemes should yield significant performance gains. Consequently, cacao is build to support further development in these areas. This page describes such modes and how they may be implemented. Much of this is at the early R&D stage and has not made it into the source code yet. 
 
@@ -26,10 +38,11 @@ To help support advanced wavefront control approaches, cacao currently provides 
 - accurate timing information
 - a modular software design where additional compute processes can be deployed 
 
+
 ***
 
 
-# Deriving calibration on-the-fly from real-time telemetry
+# 2. Deriving calibration on-the-fly from real-time telemetry
 
 Pre-calibration is often inaccurate: the WFS response (RM) may depend on continuously varying atmospheric conditions, and may be very difficult to match the on-sky response with an internal light source. The most reliable way to measure the RM is to do so on-sky, while the AO loop is already running. Ideally, this can be done continuously as a non-invasive background task.
 
@@ -38,7 +51,7 @@ cacao supports on-the-fly calibration by use of multiple DM channels, as if the 
 
 ***
 
-# Predictive Control 
+# 3. Predictive Control 
 
 Predictive control addresses the time lag and WFS noise error terms that often dominate residual wavefront errors in conventional AO systems. 
 
@@ -50,18 +63,18 @@ Future developments should implement more capable predictive control including n
 
 ***
 
-# Sensor Fusion
+# 4. Sensor Fusion
 
 Modern AO systems often include multiple WFSs. For example, a laser tomography AO (LTAO) system has several laser guide stars and corresponding WFSs. An extreme-AO (ExAO) system may deploy sensors at multiple wavelengths to increase sensitivity and track chromatic terms.
 
-Machine learning techniques should be able optimally combine multiple measurements in such systems. If a "truth" WFS is available, the EOF approach may be applicable.  
+Machine learning techniques should be able optimally combine multiple measurements in such systems. If a "truth" WFS is available, the EOF approach may be applicable. 
 
 While cacao can currently save telemetry from multiple sensors, tools to inspect/analyze such telemetry do not exist. Machine learning techniques exist to implement sensor fusion, and should be deployed in the future.
 
 
 ***
 
-# Real-time PSF estimation
+# 5. Real-time PSF estimation
 
 In some applications, knowledge of the point spread function (PSF) is essential. This is critically important for high contrast imaging system seeking to identify faint exoplanet images within a much brighter PSF. The AO system's WFS telemetry streams contain valuable information to estimate the focal plane PSF, as they record the WF errors that create PSF imperfections.
 
@@ -69,6 +82,6 @@ Non-linear machine learning approaches are particularly well suited to address t
 
 ***
 
-# Focal plane wavefront sensing and control
+# 6. Focal plane wavefront sensing and control
 
 Using focal plane images for wavefront sensing and calibration is especially relevant to high contrast imaging. Significant challenges come from non-linearity, chromaticity and partial coherence. We intend to support FP-WFS/C in the future.

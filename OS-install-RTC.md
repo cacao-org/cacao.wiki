@@ -17,10 +17,10 @@ The following elements will be installed on the system:
 
 Before proceeding, we will need to check intercompatibility between these elements. We have validated that the following versions work together (Jul 2019):
 
-- Ubuntu 19.04, based on Kernel 5.0
+- Ubuntu 19.04 (based on Kernel 5.0.0-20-generic)
 - Kernel 5.2.1 (latest stable kernel 2019-07-14)
-- PREEMPT_RT patch version 5.2-rt
-- NVIDIA driver 418
+- PREEMPT_RT patch version 5.2.1-rt1
+- NVIDIA driver 430.34
 - CUDA 10.1
 
 Try to keep the kernel version in the distribution and the kernel you willl compile as close as possible.
