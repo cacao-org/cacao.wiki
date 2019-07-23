@@ -98,7 +98,7 @@ See these links:
 
 Get latest kernel (5.2.1), found on https://www.kernel.org/:
 
-    wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-5.2.1.tar.xz
+    wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.2.1.tar.xz
 
 And the corresponding patch, found on https://wiki.linuxfoundation.org/realtime/start:
 
