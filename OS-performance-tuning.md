@@ -54,7 +54,7 @@ Create sym link :
 
 # trace-cmd and kernelShark
 
-(KernelShark)[http://rostedt.homelinux.com/kernelshark/] is a frontend reader/visualizer for trace-cmd output.
+[KernelShark](http://rostedt.homelinux.com/kernelshark/) is a frontend reader/visualizer for trace-cmd output.
 
 
 ---
