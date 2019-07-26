@@ -1,4 +1,3 @@
-# Purpose
 
 This page describes several current and future directions for AO development. The current cacao software implements "conventional" linear control, as described below. More advanced features will be implemented.
 
