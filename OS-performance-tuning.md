@@ -52,7 +52,7 @@ Create sym link :
     sudo ln -s /home/scexao/src/rt-tests/cyclictest /usr/local/bin/
 
 
-# trace-cmd and kernelShark
+# 1.4. trace-cmd and kernelShark
 
 [KernelShark](http://rostedt.homelinux.com/kernelshark/) is a frontend reader/visualizer for trace-cmd output.
 
@@ -70,7 +70,7 @@ cacao provides a generic [config script](https://github.com/cacao-org/AOloopCont
 
 
 
-# 4. Misc Notes
+# 3. Misc Notes
 
 Consider the following kernel options
 
