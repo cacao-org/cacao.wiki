@@ -1,11 +1,15 @@
-# 1. OS Performance Setup - Introduction
-
 cacao runs under linux on x86 systems.
 
 
-# 2. Performance tuning tools
+# 1. Optional Performance Tuning / Monitoring Tools
 
-## 2.1. Turbo Boost (INTEL CPUs)
+## 1.1. Setting CPU frequency with Turbo Boost (INTEL CPUs)
+
+Note: turbostat and cpupower may not install on custom compiled kernels. To change CPU settings, user can also read/write into /sys/devices/system/cpu. For example:
+
+    echo "performance" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+
+
 
 Install packages:
 
@@ -23,12 +27,12 @@ Set CPU frequency to maximize performance:
     sudo cpupower frequency-set --governor performance
 
 
-## 2.2. CPU latency
+## 1.2. CPU latency
 
-Install C program setlatency
+Install C program setlatency. 
 
 
-## 2.3. Testing latency
+## 1.3. Testing latency with rt-tests
 
 Install rt-tests
 
@@ -48,8 +52,15 @@ Create sym link :
     sudo ln -s /home/scexao/src/rt-tests/cyclictest /usr/local/bin/
 
 
+# trace-cmd and kernelShark
 
-# 3. Runtime system configuration script
+(KernelShark)[http://rostedt.homelinux.com/kernelshark/] is a frontend reader/visualizer for trace-cmd output.
+
+
+---
+
+
+# 2. Runtime system configuration script
 
 cacao provides a generic [config script](https://github.com/cacao-org/AOloopControl/blob/master/scripts/aocscripts/SystemConfig_generic) to setup a computer for high performance real-time operation. The script will need to be edited to match your system configuration and contains notes to help you do so. Please read notes and adapt script before running it. 
 
