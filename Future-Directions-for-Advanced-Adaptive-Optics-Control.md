@@ -84,4 +84,30 @@ Non-linear machine learning approaches are particularly well suited to address t
 
 # 6. Focal plane wavefront sensing and control
 
-Using focal plane images for wavefront sensing and calibration is especially relevant to high contrast imaging. Significant challenges come from non-linearity, chromaticity and partial coherence. We intend to support FP-WFS/C in the future.
+Using focal plane images for wavefront sensing and calibration is especially relevant to high contrast imaging. Significant challenges come from non-linearity, chromaticity and partial coherence. We intend to support FP-WFS/C in the future. 
+
+****
+
+# Statistical and numerical tools to be developed
+
+## PCA for dimensionality reduction
+
+Can be deployed on spatial or spatial+temporal dimensions. 
+Need to skip consecutive frames to properly sample diverse conditions. 
+
+## Clustering
+
+To be used on PCA coefficients for fast clustering. 
+A kd-tree can also be built but is probably less efficient. 
+
+## Canonical correlation analysis 
+
+Looking for linear relationships between data sets. 
+
+## Dependence tests
+
+Mutual information. 
+
+## Local number of dimensions
+
+Nearest neighbor distances. 
