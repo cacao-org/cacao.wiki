@@ -11,6 +11,11 @@
 - [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
 
+## Running the example
+
+- [cacao example session](https://github.com/cacao-org/cacao/wiki/running-caca-example)
+
+
 ## Coding standards for developers
 
 - [Code format](https://github.com/cacao-org/cacao/wiki/Code-format-(Proposal))
