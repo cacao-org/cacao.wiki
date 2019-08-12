@@ -13,7 +13,7 @@
 
 ## Running the example
 
-- [cacao example session](https://github.com/cacao-org/cacao/wiki/running-caca-example)
+- [cacao example session](https://github.com/cacao-org/cacao/wiki/running-cacao-example)
 
 
 ## Coding standards for developers
