@@ -2,6 +2,19 @@
 
 ## Conventions, useful tools
 
+
+Key directories :
+
+    workdirectory    (AOloop-cacao)
+        user-created work directory from which commands are executed by default
+
+    AOloopdirectory  (linsimtest1)
+        created by cacao-setup within workdirectory
+        directory name is user-specified by ENV CACAO_WORKDIR
+
+    
+
+In this document:
 - Commands are not preceded by $, so that they can easily be copied and pasted into a terminal.
 - File content (not to be executed) preceded by "**FILE fname :**"
 
@@ -25,6 +38,14 @@ Create a work directory. For example:
 
     mkdir AOloop-cacao
     cd AOloop-cacao
+
+Create, within the work directory, a subdirectory simLHS and copy the respM.fits and wfsref.fits files that will be used by the linear hardware simulator:
+
+    mkdir simLHS
+    cp <respMfile> ./simLHS/respM.fits
+    cp <refWFSfile> ./simLHS/wfsref.fits
+
+
 
 To set up a cacao instance in this directory, we will use the cacao-setup tool. Print help to see instructions :
 
@@ -72,11 +93,11 @@ export CACAO_WFSSTREAM="linsimWFS"
 # DM combination 
 export CACAO_FPSPROC_DMCOMB="ON"
 
-# delay stream emulate time lag in hardware
+# delay stream: emulates time lag in hardware
 export CACAO_FPSPROC_STREAMDELAY="ON"
 
-# MVM lop on GPU - used to simulate hardware
-export CACAO_FPSPR2OC_SIMMVMGPU="ON"
+# MVM lop on GPU: used to simulate hardware
+export CACAO_FPSPROC_SIMMVMGPU="ON"
 
 # Measure latency
 export CACAO_FPSPROC_MLAT="ON"
@@ -85,7 +106,7 @@ export CACAO_FPSPROC_MLAT="ON"
 
 Then we source the file to take effect:
 
-    source cacaovars.linsimtest.bash
+    source cacaovars.linsim.bash
 
 IMPORTANT: The source command and cacao-setup (see STEP 3) need to be executed in the same terminal, as enviroment variables are associated with a terminal.
 
@@ -100,7 +121,7 @@ We should see "Settings OK".
 
 We have the opportunity to set parameters for cacao processes. Note that this is optional, as default parameters may be used, and the user could change parameters later.
 
-To specify function parameters at startup, we will create FILE **fpssetup.setval.linsim.conf** :
+To specify function parameters at startup, we will create/edit FILE **fpssetup.setval.linsim.conf** :
 
 ```
 # set function parameters
@@ -108,7 +129,7 @@ To specify function parameters at startup, we will create FILE **fpssetup.setval
 setval DMcomb-01.AveMode 1
 setval DMcomb-01.option.dm2dm_mode OFF
 setval DMcomb-01.option.wfsrefmode OFF
-setval DMcomb-01.option.voltmode ON
+setval DMcomb-01.option.voltmode OFF
 
 setval streamDelay-01.in_name aol2_dmdisp
 setval streamDelay-01.out_name aol2_dmdispD
@@ -128,8 +149,9 @@ setval mlat-2.sn_dm aol2_dmRM
 setval mlat-2.sn_wfs aol2_linsimWFS
 ```
 
-The file name is such that cacao-setup will automatically load it, so, for a cacao instance named $loopname, it is important to stick to the naming convention fpssetup.setval.$loopname.conf.
+The file name is such that cacao-setup will automatically load it. For a cacao instance named $loopname, it is important to stick to the naming convention fpssetup.setval.$loopname.conf.
 
+Note: A blank file is created by default by cacao-setup.
 
 ## Step 3: Run setup
 
@@ -143,11 +165,14 @@ To run the setup:
 
     cacao-setup
 
-The setup command starts a fpsCTRL instance, as well as a process cnfiguratin instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run fpsCTRL:
+The setup command starts a fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run fpsCTRL:
 
     fpsCTRL
 
-and to list tmux sessions :
+Note: Type "x" to exit fpsCTRL
+
+
+To list tmux sessions :
 
     tmux ls
 
@@ -161,7 +186,7 @@ A cacao instance consists of multiple processes. In this example, we have includ
 
 cacao-setup starts the conf-processes, but not the run-processes. 
 
-run-processes can be started from fpsCTRL tool manually, or by sending a command to fpsCTRL.
+run-processes can be started from fpsCTRL tool manually, or by sending a command to fpsCTRL through its fifo.
 
 We will start run-processes in the following order:
 
@@ -174,7 +199,7 @@ Together, these processes will implement a linear simulator of an AO system: on 
 
 ### Starting DMCOMB (manages DM channels)
 
-First, we start the DMcomb process, named DMcomb-01, as it controls DM insex 01. To start it by issuing a command to fpsCTRL, type:
+First, we start the DMcomb process, named DMcomb-01, as it controls DM index 01. To start it by issuing a command to fpsCTRL, type:
 
     echo "runstart DMcomb-01" >> ${MILK_SHM_DIR}/linsim_fpsCTRL.fifo
 
@@ -215,11 +240,29 @@ and then start the run-process:
 
 # PART 2: Calibration
 
+With the simulator running, we can execute AO loop processes just as if we were connected to physical hardware.
 
 
 ## Timing calibration (MLAT)
 
+The timing latency process measures loop frequency and hardware latency. To run it, we follow the usual steps:
+
+First, rerun configuration to check all is good:
+
     echo "confupdate mlat-2" >> ${MILK_SHM_DIR}/linsim_fpsCTRL.fifo
+
+Then, start the run-process:
+
     echo "runstart mlat-2" >> ${MILK_SHM_DIR}/linsim_fpsCTRL.fifo
+
+This process will run for about a minute. Once done, we can review results in the fpsCTRL screen under "mlat-2 -> out", were the measured framerate and latency are shown.
+
+The latency curve is in file:
+
+    ./<loopdirectory>/timingstats/hardwlatency.txt
+
+
+
+
 
 
