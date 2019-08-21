@@ -116,7 +116,7 @@ To check that all variables are set :
 
     cacao-setup -p
     
-We should see "Settings OK".
+We should see "Settings OK", but there will be an error message indicating that the fpssetup file is missing (we will address this in step 2).
 
 
 ## Step 2: Setting function parameters values
