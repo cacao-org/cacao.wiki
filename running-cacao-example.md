@@ -45,6 +45,8 @@ Create, within the work directory, a subdirectory simLHS and copy the respM.fits
     cp <respMfile> ./simLHS/respM.fits
     cp <refWFSfile> ./simLHS/wfsref.fits
 
+You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ).
+
 
 
 To set up a cacao instance in this directory, we will use the cacao-setup tool. Print help to see instructions :
