@@ -1,6 +1,9 @@
 
 
-These instructions are for system configuration:
+
+These instructions are frequently updated and tested for recent kernel and driver versions. 
+
+Current instructions were updated and tested on July 15, 2019 for system configuration:
 
 ```
 Ubuntu 19.04 (Server)
@@ -8,7 +11,10 @@ Linux scexaortc 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 
 ```
 Steps and commands may vary for other configurations.
 
+Need Help ? 
+Post questions on the [RTC config chat room](https://gitter.im/cacao-org/RTCconfig).
 
+---
 
 # 1. NVIDIA driver
 
@@ -166,7 +172,7 @@ If CFLAGS includes "-std=c99", edit the magma.pc file to remove it.
 # 4. Tensorflow (optional)
 
 
-## Anaconda
+## 4.1. Anaconda
 
 Get the link to the latest installer bash script from https://www.anaconda.com/distribution:
 
@@ -179,7 +185,7 @@ Get the link to the latest installer bash script from https://www.anaconda.com/d
     conda config --set changeps1 False
 
 
-## Tensorflow
+## 4.2. Tensorflow
 
 Set up for tensorflow. now super easy thanks to conda!
 
@@ -206,5 +212,6 @@ Test the installation - within python, do:
  and check it sees all the devices.
 
 
+---
 
 
