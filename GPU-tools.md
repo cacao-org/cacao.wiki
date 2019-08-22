@@ -1,13 +1,13 @@
 
 
 
-These instructions are frequently updated and tested for recent kernel and driver versions. 
-
-Current instructions were updated and tested on July 15, 2019 for system configuration:
+This page is frequently updated and tested for recent kernel and driver versions. Current instructions were updated and tested on July 15, 2019 for system configuration:
 
 ```
 Ubuntu 19.04 (Server)
-Linux scexaortc 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+Linux 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+cuda_10.1.168_418.67
+magma-2.5.1-alpha1
 ```
 Steps and commands may vary for other configurations.
 
