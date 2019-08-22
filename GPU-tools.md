@@ -109,6 +109,8 @@ NOTE: To run graphics examples:
 
 # 3. MAGMA
 
+## 3.1. Installation
+
 Install OpenBLAS, LAPACK, and gfortran:
 
     sudo apt-get install libopenblas-base libopenblas-dev
@@ -137,11 +139,29 @@ Install magma:
     make -j20
     sudo make install
     
+
+Add to .bashrc:
 ```
-?? Add to .bashrc:
 export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
 ```
+
+## 3.2. Checking CFLAGS
+
+Check that inclusion of magma will not override the gnu11 C standard adopted by cacao :
+
+```
+pkg-config --cflags magma
+```
+should return :
+
+```
+-DNDEBUG -DADD_ -fopenmp -I/usr/local/magma/include -I/usr/local/cuda/include
+```
+
+If CFLAGS includes "-std=c99", edit the magma.pc file to remove it.
+
+
 
 # 4. Tensorflow (optional)
 

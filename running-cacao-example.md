@@ -45,7 +45,7 @@ Create, within the work directory, a subdirectory simLHS and copy the respM.fits
     cp <respMfile> ./simLHS/respM.fits
     cp <refWFSfile> ./simLHS/wfsref.fits
 
-You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ).
+You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ). You will need to rename the files to the respM.fits and wfsref.fits names listed above.
 
 
 
@@ -140,7 +140,7 @@ setval streamDelay-01.option.timeavemode 1
 setval streamDelay-01.option.avedt 0.005
 
 setval simmvmgpu-2.sname_in aol2_dmdispD
-setval simmvmgpu-2.sname_modes aolsimLHSresmM
+setval simmvmgpu-2.sname_modes aolsimLHSrespM
 setval simmvmgpu-2.sname_outmodesval aol2_linsimWFS
 setval simmvmgpu-2.option.twait 5000
 setval simmvmgpu-2.option.sname_refout aolsimLHSwfsref
