@@ -117,7 +117,7 @@ NOTE: To run graphics examples:
 
 ## 3.1. Installation
 
-Install OpenBLAS, LAPACK, and gfortran:
+### Install OpenBLAS, LAPACK, and gfortran:
 
     sudo apt-get install libopenblas-base libopenblas-dev
     sudo apt-get install liblapack-dev
@@ -144,7 +144,68 @@ Install magma:
     cmake -DGPU_TARGET='sm_75,sm_61,sm_52' ..
     make -j20
     sudo make install
-    
+
+Add to .bashrc:
+```
+export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
+```
+
+### Install using MKL from anaconda:  
+
+#### setup .bashrc
+
+```bashrc
+export CONDA_ROOT=$HOME/miniconda3
+export PATH=$CONDA_ROOT/bin:$PATH
+```
+
+#### Download and installation
+
+```bash
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b -p $CONDA_ROOT
+conda install -y numpy mkl-include
+```
+
+#### Extraction
+
+MAGMA is available here : <http://icl.cs.utk.edu/magma/software/index.html>
+
+extract the tgz file and go into the new directory
+
+```bash
+wget http://icl.cs.utk.edu/projectsfiles/magma/downloads/magma-2.5.1.tar.gz -O - | tar xz
+cd magma-2.5.1
+```
+#### Configure with Makefile
+
+You have to create your own make.inc based on make.inc.openblas:
+
+```bash
+cp make.inc-examples/make.inc.mkl-gcc make.inc
+sed -i -e 's:/intel64: -Wl,-rpath=$(CUDADIR)/lib64 -Wl,-rpath=$(MKLROOT)/lib:' make.inc
+```
+
+just compile the shared target (and test if you want)
+
+```bash
+export MKLROOT=$CONDA_ROOT
+export CUDA_ROOT=/usr/local/cuda
+export NCPUS=8
+GPU_TARGET=sm_XX MKLROOT=$MKLROOT CUDADIR=$CUDA_ROOT make -j $NCPUS shared sparse-shared
+```
+
+Where:
+
+- sm_XX is compatible with the [compute capability](http://www.nvidia.com/object/cuda_gpus.html). For example, sm_60 for Tesla Tesla P100
+- NCPUS is the number of CPUs in your system
+
+To install libraries and include files in a given prefix, run:
+
+```bash
+GPU_TARGET=sm_XX MKLROOT=$MKLROOT CUDADIR=$CUDA_ROOT make install prefix=/usr/local/magma
+```
 
 Add to .bashrc:
 ```
