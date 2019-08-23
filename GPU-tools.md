@@ -153,6 +153,12 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
 
 ### Install using MKL from anaconda:  
 
+#### Install gfortran:
+
+```bash
+sudo apt install gfortran
+```
+
 #### setup .bashrc
 
 ```bashrc
