@@ -152,7 +152,7 @@ export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
 ```
 
-## 3.2. Checking CFLAGS
+## 3.2. Checking CFLAGS and LIBS
 
 Check that inclusion of magma will not override the gnu11 C standard adopted by cacao :
 
@@ -167,6 +167,18 @@ should return :
 
 If CFLAGS includes "-std=c99", edit the magma.pc file to remove it.
 
+
+You may also need to tweak LIBS:
+
+```
+pkg-config --libs magma
+```
+should return :
+```
+-L/usr/local/magma/lib -L/usr/local/cuda/lib64 -lmagma_sparse -lmagma -fopenmp -lopenblas -lcublas -lcusparse -lcudart -lcudadevrt
+```
+
+Note: Tweaks to the magma.pc will most likely be required if using older ubuntu distributions (16.04). Installation on ubuntu 18.04 and 19.04 will likely produce the desired magma.pc output.
 
 
 # 4. Tensorflow (optional)
