@@ -204,7 +204,7 @@ Where:
 To install libraries and include files in a given prefix, run:
 
 ```bash
-GPU_TARGET=sm_XX MKLROOT=$MKLROOT CUDADIR=$CUDA_ROOT make install prefix=/usr/local/magma
+sudo GPU_TARGET=sm_XX MKLROOT=$MKLROOT CUDADIR=$CUDA_ROOT make install prefix=/usr/local/magma
 ```
 
 Add to .bashrc:
