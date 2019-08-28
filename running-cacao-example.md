@@ -15,15 +15,15 @@ Key directories :
     
 
 In this document:
-- Commands are not preceded by $, so that they can easily be copied and pasted into a terminal.
+- Commands are preceded by $
 - File content (not to be executed) preceded by "**FILE fname :**"
 
 Useful tools that can be run anytime :
 
-    streamCTRL  # inspect/control current data streams 
-    procCTRL    # inspect/control current processes 
-    fpsCTRL     # inspect/control current function parameter strucutures
-    tmux ls     # list tmux sessions
+    $ streamCTRL  # inspect/control current data streams 
+    $ procCTRL    # inspect/control current processes 
+    $ fpsCTRL     # inspect/control current function parameter strucutures
+    $ tmux ls     # list tmux sessions
 
 To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
@@ -36,22 +36,22 @@ To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
 Create a work directory. For example:
 
-    mkdir AOloop-cacao
-    cd AOloop-cacao
+    $ mkdir AOloop-cacao
+    $ cd AOloop-cacao
 
 Create, within the work directory, a subdirectory simLHS and copy the respM.fits and wfsref.fits files that will be used by the linear hardware simulator:
 
-    mkdir simLHS
-    cp <respMfile> ./simLHS/respM.fits
-    cp <refWFSfile> ./simLHS/wfsref.fits
+    $ mkdir simLHS
+    $ cp <respMfile> ./simLHS/respM.fits
+    $ cp <refWFSfile> ./simLHS/wfsref.fits
 
 You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ). You will need to rename the files to the respM.fits and wfsref.fits names listed above.
 
 
 
-To set up a cacao instance in this directory, we will use the cacao-setup tool. Print help to see instructions :
+To set up a cacao instance in this directory, we will use the cacao-setup tool. Run with -h option to see instructions :
 
-    cacao-setup -h
+    $ cacao-setup -h
 
 Instructions show five main steps to cacao-setup:
 
@@ -63,7 +63,7 @@ Instructions show five main steps to cacao-setup:
     
 At any time, we can check the status of the configuration (executables, configuration files, environment variables, etc..) :
 
-    cacao-setup -p
+    $ cacao-setup -p
 
 Each cacao instance has a unique name. In this example we will be using **linsim**
 
@@ -80,12 +80,14 @@ To do so, we create FILE **cacaovars.linsim.bash** :
 
 export CACAO_LOOPNAME="linsim"
 
+export CACAO_DMSPATIAL="1"  # 1 if DM actuators are on a coordinate grid
+
 export CACAO_DMxsize="50"
 export CACAO_DMysize="50"
 export CACAO_WORKDIR="linsimtest1"
 export CACAO_DMINDEX="01"
 export CACAO_LOOPNUMBER="2"
-export CACAO_WFSSTREAM="linsimWFS"
+export CACAO_WFSSTREAM="aol2_linsimWFS"
 
 
 # ========================================
@@ -104,19 +106,23 @@ export CACAO_FPSPROC_SIMMVMGPU="ON"
 # Measure latency
 export CACAO_FPSPROC_MLAT="ON"
 
+# Acquire linear RM
+export CACAO_FPSPROC_ACQLINRM="ON"
+
+
 ```
 
 Then we source the file to take effect:
 
-    source cacaovars.linsim.bash
+    $ source cacaovars.linsim.bash
 
 IMPORTANT: The source command and cacao-setup (see STEP 3) need to be executed in the same terminal, as enviroment variables are associated with a terminal.
 
 To check that all variables are set :
 
-    cacao-setup -p
+    $ cacao-setup -p
     
-We should see "Settings OK", but there will be an error message indicating that the fpssetup file is missing (we will address this in step 2).
+We should see "Settings OK", but there will be a warning message indicating that the fpssetup file is missing (we will address this in step 2). cacao-setup creates an empty fpssetup file for now.
 
 
 ## Step 2: Setting function parameters values
@@ -159,24 +165,35 @@ Note: A blank file is created by default by cacao-setup.
 
 Lets confirm we are ready to go :
 
-    cacao-setup -p
+    $ cacao-setup -p
     
 You should see "Settings OK".
 
 To run the setup:
 
-    cacao-setup
+    $ cacao-setup
 
 The setup command starts a fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run fpsCTRL:
 
-    fpsCTRL
+    $ fpsCTRL
 
 Note: Type "x" to exit fpsCTRL
 
 
 To list tmux sessions :
 
-    tmux ls
+    $ tmux ls
+
+The following tmux sessions should appear:
+
+
+name                | Description       
+-------------------------|---------------------------------------------------------------------
+cacao-linsim      |  General purpose session for cacao loop
+linsim_fpsCTRL  |  Function Parameter Structure Control
+XXX-conf           | Configuration process for function XXX
+XXX-run            | Run process for function XXX
+
 
 
 ## Step 4: Start processes
