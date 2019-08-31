@@ -10,9 +10,14 @@ In-band error indicators are bad practice (see links above) and should be avoide
 
 Using EXIT_SUCCESS and EXIT_FAILURE for anything else than calls to the exit() function or the return from main() is [bad practice](https://stackoverflow.com/questions/44018554/using-exit-success-failure-as-api-return-value), and does not allow for fine-grained error checking.
 
-We propose the following guidelines.
+Proposed guidelines for developers are provided in this document.
 
-## Whenever practical: function should return error code, and computation results should returned by pointer
+
+
+# 1. Functions return value
+
+## Guideline
+**Whenever practical: function should return error code, and computation results should returned by pointer**
 
 The function should return a value of type errno_t.
 See examples and guidelines [here](https://wiki.sei.cmu.edu/confluence/display/c/ERR02-C.+Avoid+in-band+error+indicators)
@@ -47,11 +52,11 @@ Error codes should be included in CLIcore.h, as follows:
 ~~~
 
 
-## Testing return value of standard functions
+# 2. Testing return value of standard functions
 
 A few examples are provided here.
 
-### fscanf()
+## fscanf()
 
 ~~~
 int fscanfcnt;
@@ -67,6 +72,15 @@ if(fscanfcnt == EOF) {
 } else if(fscanfcnt != 2) {
     fprintf(stderr, "Error: fscanf successfully matched and assigned %i input items, 2 expected\n", fscanfcnt);
     return RETURN_FAILURE;
+}
+~~~
+
+
+## system()
+
+~~~
+if(system("ls") != 0) {
+	printERROR(__FILE__,__func__,__LINE__, "system() returns non-zero value");
 }
 ~~~
 
