@@ -3,14 +3,20 @@
 ## Conventions, useful tools
 
 
-Key directories :
+Let us first define the following terms:
 
-    workdirectory    (AOloop-cacao)
-        user-created work directory from which commands are executed by default
+    <workdirectory>    
+    	example value: "AOloop-cacao"
+        User-created work directory from which commands are executed by default
 
-    AOloopdirectory  (linsimtest1)
-        created by cacao-setup within workdirectory
-        directory name is user-specified by ENV CACAO_WORKDIR
+    <AOloopdirectory>  
+    	example value: "linsimtest1"
+        Created by cacao-setup within workdirectory
+        Directory name is user-specified by ENV CACAO_WORKDIR
+        
+    <loopname>
+        example: "linsimtest1"
+        User-defined AO loop name
 
     
 
@@ -63,7 +69,7 @@ Instructions show five main steps to cacao-setup:
     
 At any time, we can check the status of the configuration (executables, configuration files, environment variables, etc..) :
 
-    $ cacao-setup -p
+    $ cacao-setup -t <loopname>
 
 Each cacao instance has a unique name. In this example we will be using **linsim**
 
@@ -77,8 +83,6 @@ To do so, we create FILE **cacaovars.linsim.bash** :
 ```bash
 # cacao environment variables for setup
 # source this file to take into effect
-
-export CACAO_LOOPNAME="linsim"
 
 export CACAO_DMSPATIAL="1"  # 1 if DM actuators are on a coordinate grid
 
@@ -112,18 +116,12 @@ export CACAO_FPSPROC_ACQLINRM="ON"
 
 ```
 
-Then we source the file to take effect:
-
-    $ source cacaovars.linsim.bash
-
-IMPORTANT: The source command and cacao-setup (see STEP 3) need to be executed in the same terminal, as enviroment variables are associated with a terminal.
 
 To check that all variables are set :
 
-    $ cacao-setup -p
+    $ cacao-setup -t <loopname>
     
-We should see "Settings OK", but there will be a warning message indicating that the fpssetup file is missing (we will address this in step 2). cacao-setup creates an empty fpssetup file for now.
-
+We should see "Settings OK".
 
 ## Step 2: Setting function parameters values
 

@@ -54,11 +54,21 @@ Error codes should be included in CLIcore.h, as follows:
 
 # 2. Testing return value of standard functions
 
+Always test return value of std functions
+
+The following error handling functions in 00CORE.h can be used:
+ 
+~~~{.c}
+printERROR(const char *file, const char *func, int line, char *errmessage);
+printWARNING(const char *file, const char *func, int line, char *warnmessage);
+~~~
+Note: printERROR will exit code, printWARNING will issue warning and continue
+
 A few examples are provided here.
 
 ## fscanf()
 
-~~~
+~~~{.c}
 int fscanfcnt;
 
 fscanfcnt = fscanf(fp, "%s", streamfname);
@@ -78,9 +88,34 @@ if(fscanfcnt == EOF) {
 
 ## system()
 
-~~~
+~~~{.c}
 if(system("ls") != 0) {
 	printERROR(__FILE__,__func__,__LINE__, "system() returns non-zero value");
 }
 ~~~
 
+## sprintf()
+
+~~~{.c}
+if(sprintf(name, "image1", loop)<1) {
+    printERROR(__FILE__, __func__, __LINE__, "sprintf wrote <1 char");
+}
+~~~
+
+## malloc()
+
+~~~{.c}
+farray = (float*) malloc(sizeof(float)*10);
+if(farray == NULL) {
+	printERROR(__FILE__, __func__, __LINE__, "malloc returns NULL pointer");
+}
+~~~
+
+## fopen()
+
+~~~{.c}
+fp_test = fopen("testfile.log", "w");
+if(fp_test == NULL) {
+	printERROR(__FILE__, __func__, __LINE__, "Cannot open file testfile.log");
+}
+~~~
