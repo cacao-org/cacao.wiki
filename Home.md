@@ -28,5 +28,5 @@
 
 ## Technical notes
 
+- [DM masking](https://github.com/cacao-org/cacao/wiki/DM-masking)
 - [Advanced AO control](https://github.com/cacao-org/cacao/wiki/Future-Directions-for-Advanced-Adaptive-Optics-Control)
-6

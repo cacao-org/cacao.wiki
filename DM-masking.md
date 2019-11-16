@@ -4,15 +4,19 @@ Automatic calibration includes computing DM and WFS masks. This page describes h
 
 ***
 
-# 1. DM masks
+# 1. Introduction
 
 There are tree DM mask files used by cacao:
 
-- dmmaskRM
-- dmslaved
-- dmmask
+- **dmmaskRM**: DM actuators that are directly  controlled
+- **dmslaved**: DM actuators slaved to their neighbors
+- **dmmask**: Union of dmmaskRM and dmslaved
 
+For each file, "active" pixels are at value 1 or above.
 
+By default, the main automatic calibration scripts computes all masks using default scripts provided by cacao and copied to the local work directory. 
+
+Users can customize the steps by replacing the default scripts by their custom scripts. To do this, replace the scripts in the local work directory, not in the cacao source code directory from which the scripts are pulled when you install cacao. You may make this customization automatic (called by a top-level script you write).
 
 
 
