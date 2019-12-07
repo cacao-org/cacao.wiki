@@ -12,18 +12,18 @@ Naming conventions for this example :
     <workdirectory> = "AOloop-cacao"
         User-created work directory from which commands are executed by default
 
-    <AOloopdirectory> = "cacaoexample01"
+    <AOloopdirectory> = "cacaoloop01dir"
         created by cacao-setup within workdirectory
         directory name is user-specified by ENV CACAO_WORKDIR
     
-    <loopname> = "cacaoexample01"
+    <loopname> = "cacaoloop01"
         cacao loop name
 
     
 
 In this document:
 - Commands are preceded by $
-- File content (not to be executed) preceded by "**FILE fname :**"
+- File content (not to be executed) preceded by "**FILE <fname\> :**"
 
 Useful tools that can be run anytime :
 
@@ -49,8 +49,8 @@ Create a work directory. For example:
 Create, within the work directory, a subdirectory simLHS and copy the respM.fits and wfsref.fits files that will be used by the linear hardware simulator:
 
     $ mkdir simLHS
-    $ cp <respMfile> ./simLHS/linsimtest1.respM.fits
-    $ cp <refWFSfile> ./simLHS/insimtest1.wfsref.fits
+    $ cp <respMfile> ./simLHS/cacaoloop01.respM.fits
+    $ cp <refWFSfile> ./simLHS/cacaoloop01.wfsref.fits
 
 You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ). You will need to rename or copy the files to the file names listed above.
 
@@ -70,7 +70,7 @@ Instructions show four main steps to cacao-setup:
     
 At any time, we can check the status of the configuration (executables, configuration files, environment variables, etc..) :
 
-    $ cacao-setup -t cacaoexample01
+    $ cacao-setup -t cacaoloop01
 
 At this point, the command should return an error message (cacaovars file missing). We will address this in step 1.
 
@@ -95,8 +95,7 @@ export CACAO_DMSPATIAL="1"
 export CACAO_DMxsize="50"
 export CACAO_DMysize="50"
 
-
-export CACAO_WORKDIR="linsimtest1"
+export CACAO_WORKDIR="cacaoloop01dir"
 export CACAO_DMINDEX="01"
 export CACAO_LOOPNUMBER="2"
 export CACAO_WFSSTREAM="aol2_linsimWFS"
@@ -120,13 +119,33 @@ export CACAO_FPSPROC_STREAMDELAY="ON"
 # 
 export CACAO_FPSPROC_SIMMVMGPU="ON"
 
-# Measure latency
+# Measure hardware latency
 # 
 export CACAO_FPSPROC_MLAT="ON"
 
-# Acquire linear RM
+# Acquire WFS stream
+#
+export CACAO_FPSPROC_ACQUWFS="ON"
+
+# Acquire linear RM (zonal)
 # 
-export CACAO_FPSPROC_ACQLINRM="ON"
+export CACAO_FPSPROC_ACQLINZRM="ON"
+
+# Acquire low-order modal RM
+#
+export CACAO_FPSPROC_ACQLINLORM="ON"
+
+# Compute control matrix
+#
+export CACAO_FPSPROC_COMPFCM="ON"
+
+# Extract control modes
+#
+export CACAO_FPSPROC_MODESEXTRACTWFSGPU="ON"
+
+# Control loop
+#
+export CACAO_FPSPROC_AOLOOP_RUN="ON"
 
 
 ```
@@ -134,7 +153,7 @@ export CACAO_FPSPROC_ACQLINRM="ON"
 
 To check that all variables are set :
 
-    $ cacao-setup -t cacaoexample01
+    $ cacao-setup -t cacaoloop01
     
 We should see "[ OK ] Settings OK": we can proceed to step 2.
 
@@ -178,13 +197,13 @@ The file name is such that cacao-setup will automatically load it. For a cacao i
 
 Lets confirm we are ready to go :
 
-    $ cacao-setup -t cacaoexample01
+    $ cacao-setup -t cacaoloop01
     
 You should see "Settings OK".
 
 To run the setup:
 
-    $ cacao-setup cacaoexample01
+    $ cacao-setup cacaoloop01
 
 The setup command starts a fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run fpsCTRL:
 
@@ -202,8 +221,8 @@ The following tmux sessions should appear:
 
 name                | Description 
 -------------------------|---------------------------------------------------------------------
-cacao- cacaoexample01     |  General purpose session for cacao loop
-cacaoexample01_fpsCTRL  |  Function Parameter Structure Control
+cacao- cacaoloop01     |  General purpose session for cacao loop
+cacaoloop01_fpsCTRL  |  Function Parameter Structure Control
 XXX-conf           | Configuration process for function XXX
 XXX-run            | Run process for function XXX
 
@@ -233,11 +252,11 @@ Together, these processes will implement a linear simulator of an AO system: on 
 
 First, we start the DMcomb process, named DMcomb-01, as it controls DM index 01. To start it by issuing a command to fpsCTRL, type:
 
-    echo "runstart DMcomb-01" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo
+    $ echo "runstart DMcomb-01" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 
 Alternatively, we can use the fpsCTRL TUI:
 
-    tmux a -t cacaoexample01_fpsCTRL
+    $ tmux a -t cacaoloop01_fpsCTRL
 
 and type "R" when the DMcomb-01 entry (or any of its subentries) is selected.
 
@@ -248,22 +267,22 @@ From now on, we will only describe the command line path to issuing commands to 
 
 STREAMDELAY requires stream dm00disp to exist, so when we first started the conf-processes, the streamdelay conf-processed returned an error due to missing stream dm01disp. Now that the stream has been created by DMCOMB, we request STREAMDELAY conf-process to scan update (scan again):
 
-    echo "confupdate streamDelay-01" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo 
+    $ echo "confupdate streamDelay-01" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo 
     
 The error should disappear, allowing us to start the run-process:
 
-    echo "runstart streamDelay-01" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo 
+    $ echo "runstart streamDelay-01" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo 
     
 
 ### Start SIMMVMGPU (Perform matrix-vector-multiply on GPU)
 
 Similarly to the previous section, we first request a conf update since SIMMVMGPU's input stream (dm01dispD) was just created:
 
-      echo "confupdate simmvmgpu-2" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo
+      $ echo "confupdate simmvmgpu-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 
 and then start the run-process:
 
-    echo "runstart simmvmgpu-2" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo 
+    $ echo "runstart simmvmgpu-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo 
 
 
 
@@ -281,11 +300,11 @@ The timing latency process measures loop frequency and hardware latency. To run 
 
 First, rerun configuration to check all is good:
 
-    echo "confupdate mlat-2" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo
+    $ echo "confupdate mlat-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 
 Then, start the run-process:
 
-    echo "runstart mlat-2" >> ${MILK_SHM_DIR}/cacaoexample01_fpsCTRL.fifo
+    $ echo "runstart mlat-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 
 This process will run for about a minute. Once done, we can review results in the fpsCTRL screen under "mlat-2 -> out", were the measured framerate and latency are shown.
 
@@ -294,7 +313,32 @@ The latency curve is in file:
     ./<loopdirectory>/timingstats/hardwlatency.txt
 
 
+## WFS Acquisition
+
+	$ echo "confupdate acquWFS-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	$ echo "runstart acquWFS-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 
 
+## Zonal Response Matrix
 
 
+	$ echo "confupdate acqlin_zRM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	$ echo "runstart acqlin_zRM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+
+
+## Low-order Modal Response Matrix
+
+	$ echo "confupdate acqlin_loRM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	$ echo "runstart acqlin_loRM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+
+
+## Compute Fourier-based Control Matrix
+
+	$ echo "confupdate compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	$ echo "runstart compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+
+
+## Extract WFS modes
+
+	$ echo "confupdate compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	$ echo "runstart compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo

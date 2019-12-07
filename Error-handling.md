@@ -46,13 +46,70 @@ float   computecosine_returnserrc(float inputval);                     // return
 Error codes should be included in CLIcore.h, as follows:
 
 ~~~
-#define RETURN_SUCESS        0 
+#define RETURN_SUCCESS        0 
 #define RETURN_FAILURE       1   // generic error code
 #define RETURN_MISSINGFILE   2  
 ~~~
 
 
-# 2. Testing return value of standard functions
+
+# 2. Tracing errors
+
+Practices:
+
+- NDEBUG used to control assertions
+- DEBUG to insert test points etc..
+- When an error cannot be handled, call abort()
+
+## 2.1. Catching signals
+
+To enable signals catching, the following function is called:
+
+~~~
+errno_t set_signal_catching();  // code in CLIcore.c
+~~~
+
+This should be enabled by default, unless some specific use of signals is required.
+
+Signal catching will make use of test points (see below).
+
+
+## 2.2. Test points
+
+Test points collect information and store it in data. The testpoint information is included in the exit report written upon abnormal program exit.
+
+~~~
+#if defined(MODULENAME_LOGDEBUG) && !defined(STANDALONE)
+#define TESTPOINT(...) do { \
+sprintf(data.testpoint_file, "%s", __FILE__); \
+sprintf(data.testpoint_func, "%s", __func__); \
+data.testpoint_line = __LINE__; \
+sprintf(data.testpoint_msg, __VA_ARGS__); \
+} while(0)
+#else
+#define TESTPOINT(...)
+#endif
+~~~
+
+To use testpoints, define MODULENAME_LOGDEBUG, and then call the macro. The macro should always be called before abort().
+
+~~~
+#define MODULENAME_LOGDEBUG
+
+TESTPOINT("some informative comment");
+
+TESTPOINT("");  // no comment
+
+if(a<b) {
+    TESTPOINT("a is %f, should be less than %f", a, b);
+    abort();
+}
+
+~~~
+
+
+
+# 3. Testing return value of standard functions
 
 Always test return value of std functions
 
