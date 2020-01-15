@@ -79,14 +79,15 @@ At this point, the command should return an error message (cacaovars file missin
 
 Before starting cacao-setup, we need to specify essential parameters, such as the size of the DM, the working directory where files will be installed, and which processes/functions should be enabled.
 
-To do so, we create FILE **cacaovars.cacaoexample01.bash** :
+To do so, we create FILE **cacaovars.cacaoloop01.bash** :
 
 ```bash
 # cacao environment variables for setup
 # This file will be sourced by cacao-setup
 
 # 1 if DM actuators are on a coordinate grid
-# This informs 
+# This informs processes if a spatial relationship exists 
+# between DM actuators
 export CACAO_DMSPATIAL="1" 
 
 # Deformable mirror (DM) size
@@ -161,7 +162,7 @@ We should see "[ OK ] Settings OK": we can proceed to step 2.
 
 We have the opportunity to set parameters for cacao processes. Note that this is optional, as default parameters may be used, and the user could change parameters later.
 
-To specify function parameters at startup, we will create/edit FILE **fpssetup.setval.cacaoexample01.conf** :
+To specify function parameters at startup, we will create/edit FILE **fpssetup.setval.cacaoloop01.conf** :
 
 ```
 # set function parameters
