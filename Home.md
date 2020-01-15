@@ -14,7 +14,7 @@
 ## Running the example
 
 - [cacao example session](https://github.com/cacao-org/cacao/wiki/running-cacao-example)
-- [cacao example session 01](https://github.com/cacao-org/cacao/wiki/running-cacao-example=01)
+- [cacao example session 01](https://github.com/cacao-org/cacao/wiki/running-cacao-example-01)
 
 
 ## Coding standards for developers
