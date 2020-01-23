@@ -27,9 +27,9 @@ In this document:
 
 Useful tools that can be run anytime :
 
-    $ streamCTRL  # inspect/control current data streams 
-    $ procCTRL    # inspect/control current processes 
-    $ fpsCTRL     # inspect/control current function parameter strucutures
+    $ milk-streamCTRL  # inspect/control current data streams 
+    $ milk-procCTRL    # inspect/control current processes 
+    $ milk-fpsCTRL     # inspect/control current function parameter strucutures
     $ tmux ls     # list tmux sessions
 
 To exit streamCTRL, procCTRL or fpsCTRL, type "x".
@@ -46,15 +46,25 @@ Create a work directory. For example:
     $ mkdir AOloop-cacao
     $ cd AOloop-cacao
 
+## downloading linear hardware simulator (LHS) calibration
+
 Create, within the work directory, a subdirectory simLHS and copy the respM.fits and wfsref.fits files that will be used by the linear hardware simulator:
 
     $ mkdir simLHS
     $ cp <respMfile> ./simLHS/cacaoloop01.respM.fits
     $ cp <refWFSfile> ./simLHS/cacaoloop01.wfsref.fits
 
-You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ). You will need to rename or copy the files to the file names listed above.
+You can find example respM and wfsref files in the [cacao data google drive folder](https://drive.google.com/drive/folders/16iF-8Y5Xjq6UiA4Iofps0xM0FIOf1NDQ). You will need to rename or copy the files to the file names listed above. To do so, you may use wget from the command line:
 
+~~~
+    $ wget --no-check-certificate 'https://drive.google.com/uc?export=download&id=1x2O_ZVMkEzTT66bthU8t_g9mGs2g_dQK' -O ./simLHS/cacaoloop01.wfsref.fits
 
+    $ export fileid=1D1SfU2gZpzEU-tRZK0bJsL6MUYZ09Ils
+    $ export filename=./simLHS/cacaoloop01.respM.fits
+    $ wget --save-cookies cookies.txt 'https://docs.google.com/uc?export=download&id='$fileid -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1/p' > confirm.txt
+    $ wget --load-cookies cookies.txt -O $filename  'https://docs.google.com/uc?export=download&id='$fileid'&confirm='$(<confirm.txt)
+    $ rm confirm.txt cookies.txt
+~~~
 
 To set up a cacao instance in this directory, we will use the cacao-setup tool. Run with -h option to see instructions :
 
@@ -147,8 +157,6 @@ export CACAO_FPSPROC_MODESEXTRACTWFSGPU="ON"
 # Control loop
 #
 export CACAO_FPSPROC_AOLOOP_RUN="ON"
-
-
 ```
 
 
@@ -206,9 +214,9 @@ To run the setup:
 
     $ cacao-setup cacaoloop01
 
-The setup command starts a fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run fpsCTRL:
+The setup command starts a milk-fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run milk-fpsCTRL:
 
-    $ fpsCTRL
+    $ milk-fpsCTRL
 
 Note: Type "x" to exit fpsCTRL
 

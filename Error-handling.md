@@ -46,20 +46,36 @@ float   computecosine_returnserrc(float inputval);                     // return
 Error codes should be included in CLIcore.h, as follows:
 
 ~~~
-#define RETURN_SUCCESS        0 
+#define RETURN_SUCCESS       0 
 #define RETURN_FAILURE       1   // generic error code
 #define RETURN_MISSINGFILE   2  
 ~~~
 
 
 
-# 2. Tracing errors
+# 2. Tracing errors, DEBUG mode
 
 Practices:
 
 - NDEBUG used to control assertions
-- DEBUG to insert test points etc..
+- Use DEBUG_TRACEPOINT macro to insert test points
 - When an error cannot be handled, call abort()
+
+## 2.1. Compiling with debug options
+
+	cd _build
+	rm CMakeCache.txt
+	make clean
+	# add additional cmake options as needed
+	cmake -DCMAKE_BUILD_TYPE=Debug ..
+	sudo make install
+
+The cmake **Debug** build type enables debugging features:
+
+- NDEBUG unset: assert() and TRACE_DEBUG enabled
+- compilation opotions "-Wall -g -O0"
+
+
 
 ## 2.1. Catching signals
 
@@ -69,25 +85,26 @@ To enable signals catching, the following function is called:
 errno_t set_signal_catching();  // code in CLIcore.c
 ~~~
 
-This should be enabled by default, unless some specific use of signals is required.
+This is enabled by default.
 
 Signal catching will make use of test points (see below).
 
 
-## 2.2. Test points
+## 2.2. Test points (DEBUG mode)
 
-Test points collect information and store it in data. The testpoint information is included in the exit report written upon abnormal program exit.
+Test points collect information and store it in data. The corresponding information is included in the exit report written upon abnormal program exit.
 
 ~~~
-#if defined(MODULENAME_LOGDEBUG) && !defined(STANDALONE)
-#define TESTPOINT(...) do { \
+#ifdef NDEBUG || defined(STANDALONE)
+#define DEBUG_TRACEPOINT(...)
+#else
+#define DEBUG_TRACEPOINT(...) do { \
 sprintf(data.testpoint_file, "%s", __FILE__); \
 sprintf(data.testpoint_func, "%s", __func__); \
 data.testpoint_line = __LINE__; \
+clock_gettime(CLOCK_REALTIME, &data.testpoint_time); \
 sprintf(data.testpoint_msg, __VA_ARGS__); \
 } while(0)
-#else
-#define TESTPOINT(...)
 #endif
 ~~~
 
@@ -96,12 +113,12 @@ To use testpoints, define MODULENAME_LOGDEBUG, and then call the macro. The macr
 ~~~
 #define MODULENAME_LOGDEBUG
 
-TESTPOINT("some informative comment");
+DEBUG_TRACE("some informative comment");
 
-TESTPOINT("");  // no comment
+DEBUG_TRACE("");  // no comment
 
 if(a<b) {
-    TESTPOINT("a is %f, should be less than %f", a, b);
+    DEBUG_TRACE("a is %f, should be less than %f", a, b);
     abort();
 }
 
@@ -175,4 +192,5 @@ fp_test = fopen("testfile.log", "w");
 if(fp_test == NULL) {
 	printERROR(__FILE__, __func__, __LINE__, "Cannot open file testfile.log");
 }
+
 ~~~

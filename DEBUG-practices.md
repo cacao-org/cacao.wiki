@@ -8,7 +8,7 @@ This is really the basic approach, it can be fast but not very efficient. If you
 
 ### use stderr instead of stdout
 
-As the stdout is buffered, you application can crash before flushing the stdout buffer. For fast debug, it's safer to you stderr.
+As the stdout is buffered, you application can crash before flushing the stdout buffer. For fast debug, it's safer to you stderr. Alternatively, use fflush(stdout).
 
 ### use a macro instead of printf
 
