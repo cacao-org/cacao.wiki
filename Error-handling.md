@@ -72,7 +72,7 @@ Practices:
 
 The cmake **Debug** build type enables debugging features:
 
-- NDEBUG unset: assert() and TRACE_DEBUG enabled
+- NDEBUG unset: assert() and DEBUG_TRACEPOINT enabled
 - compilation opotions "-Wall -g -O0"
 
 
@@ -108,17 +108,15 @@ sprintf(data.testpoint_msg, __VA_ARGS__); \
 #endif
 ~~~
 
-To use testpoints, define MODULENAME_LOGDEBUG, and then call the macro. The macro should always be called before abort().
+To use testpoints, compile in DEBUG mode, and then call the  DEBUG_TRACEPOINT macro. The macro should always be called before abort().
 
 ~~~
-#define MODULENAME_LOGDEBUG
+DEBUG_TRACEPOINT("some informative comment");
 
-DEBUG_TRACE("some informative comment");
-
-DEBUG_TRACE("");  // no comment
+DEBUG_TRACEPOINT("");  // no comment
 
 if(a<b) {
-    DEBUG_TRACE("a is %f, should be less than %f", a, b);
+    DEBUG_TRACEPOINT("a is %f, should be less than %f", a, b);
     abort();
 }
 
