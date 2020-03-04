@@ -64,11 +64,12 @@ You can find example respM and wfsref files in the [cacao data google drive fold
 ~~~
     $ wget --no-check-certificate 'https://drive.google.com/uc?export=download&id=1x2O_ZVMkEzTT66bthU8t_g9mGs2g_dQK' -O ./simLHS/cacaoloop01.wfsref.fits
 
-    $ export fileid=1D1SfU2gZpzEU-tRZK0bJsL6MUYZ09Ils
-    $ export filename=./simLHS/cacaoloop01.respM.fits
-    $ wget --save-cookies cookies.txt 'https://docs.google.com/uc?export=download&id='$fileid -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1/p' > confirm.txt
-    $ wget --load-cookies cookies.txt -O $filename  'https://docs.google.com/uc?export=download&id='$fileid'&confirm='$(<confirm.txt)
-    $ rm confirm.txt cookies.txt
+    $ ggID='1D1SfU2gZpzEU-tRZK0bJsL6MUYZ09Ils'
+    $ ggURL='https://drive.google.com/uc?export=download'
+    $ filename="$(curl -sc /tmp/gcokie "${ggURL}&id=${ggID}" | grep -o '="uc-name.*</span>' | sed 's/.*">//;s/<.a> .*//')"
+    $ getcode="$(awk '/_warning_/ {print $NF}' /tmp/gcokie)"
+    $ curl -Lb /tmp/gcokie "${ggURL}&confirm=${getcode}&id=${ggID}" -o "${filename}"
+    $ mv LHS_zrespM_2018-01-25_05:09:52.fits ./simLHS/cacaoloop01.respM.fits
 ~~~
 
 To set up a cacao instance in this directory, we will use the cacao-setup tool. Run with -h option to see instructions :

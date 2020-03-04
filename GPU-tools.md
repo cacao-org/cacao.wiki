@@ -60,15 +60,17 @@ If prompted, answer as follows:
 
 # 2. CUDA 
 
-## 2.1. Install
+## 2.1. Install CUDA toolkit
+
+Check which version to use on the nvidia CUDA website, and follow instructions for runtime(local) installer:
 
     cd ${HOME}/soft
-    wget https://developer.nvidia.com/compute/cuda/10.1/Prod/local_installers/cuda_10.1.168_418.67_linux.run
-    chmod +x cuda_10.1.168_418.67_linux.run
+    wget https://developer.nvidia.com/compute/cuda/10.1/Prod/local_installers/cuda_10.2.89_440.33.01_linux.run
+    chmod +x cuda_10.2.89_440.33.01_linux.run
 
 Run the installer:
 
-    sudo ./cuda_10.1.168_418.67_linux.run
+    sudo ./cuda_10.2.89_440.33.01_linux.run
 
 - accept EULA
 - unselect nvidia driver (already installed)
@@ -135,10 +137,10 @@ GTX980Ti    |  5.2  | Maxwell
 Install magma:
 
     cd ${HOME}/soft
-    wget icl.utk.edu/projectsfiles/magma/downloads/magma-2.5.1-alpha1.tar.gz
-    gunzip magma-2.5.1-alpha1.tar.gz
-    tar -xvf magma-2.5.1-alpha1.tar
-    cd magma-2.5.1-alpha1
+    wget icl.utk.edu/projectsfiles/magma/downloads/magma-2.5.2.tar.gz
+    gunzip magma-2.5.2.tar.gz
+    tar -xvf magma-2.5.2.tar
+    cd magma-2.5.2
     mkdir build
     cd build
     cmake -DGPU_TARGET='sm_75,sm_61,sm_52' ..
