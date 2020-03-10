@@ -58,13 +58,26 @@ Error codes should be included in CLIcore.h, as follows:
 
 The print_WARNING and print_ERROR macros are provided in CLIcore.h 
  
+ ## 2.1. print_ERROR
+ 
 ~~~{.c}
-print_ERROR();
-
-print_WARNING();
+PRINT_ERROR();
 ~~~
 
-Examples:
+**print_ERROR** records the current state of the program (testpoint), which is displayed upon calling **abort()**. It is recommended to call abort() after print_ERROR, as this macro is intended for error conditions that cannot be handled otherwise. 
+
+
+## 2.2. print_WARNING
+
+~~~{.c}
+PRINT_WARNING();
+~~~
+
+Use **print_WARNING** to issue warning and continue execution.
+
+
+
+## 2.3. Examples
 
 ~~~{.c}
 print_WARNING("something is not quite right");
@@ -87,9 +100,57 @@ Note that print_ERROR can be followed by abort() if the error cannot be handled 
 
 Always test return value of std functions
 
-A few examples are provided here.
+## 3.1. macros with error checking
 
-## fscanf()
+
+The macros, defined in CLIcore.h, perform conservative error checking and will abort on error.:
+
+### EXECUTE_SYSTEM_COMMAND
+
+~~~{.c}
+# execute system command. Use instead of system()
+# checks for command string buffer overflow
+# checks for command return
+int a = 4;
+EXECUTE_SYSTEM_COMMAND("echo \"%d\"", a);
+~~~
+
+
+### WRITE_IMAGENAME
+
+~~~{.c}
+# write image name to existing image string
+char imtest[STRINGMAXLEN_IMGNAME];
+int a = 426;
+WRITE_IMAGENAME(imtest, "fr53im_%d", a);
+~~~
+
+
+### WITE_FILENAME
+
+~~~{.c}
+# write fille name to existing string
+char filetest[STRINGMAXLEN_FILENAME];
+int a = 426;
+WRITE_FILENAME(filetest, "fr53im_%d.txt", a);
+~~~
+
+
+### WITE_FULLFILENAME
+
+~~~{.c}
+# write image name to existing string
+char ffiletest[STRINGMAXLEN_FULLFILENAME];
+int a = 426;
+WRITE_FULLFILENAME(ffiletest, "/home/me/fr53im_%d.txt", a);
+~~~
+
+
+
+
+## 3.2. Custom examples
+
+### fscanf()
 
 ~~~{.c}
 int fscanfcnt;
@@ -109,7 +170,7 @@ if(fscanfcnt == EOF) {
 ~~~
 
 
-## system()
+### system()
 
 ~~~{.c}
 if(system("ls") != 0) {
@@ -117,7 +178,7 @@ if(system("ls") != 0) {
 }
 ~~~
 
-## sprintf()
+### sprintf()
 
 ~~~{.c}
 if(sprintf(name, "image1", loop)<1) {
@@ -125,7 +186,30 @@ if(sprintf(name, "image1", loop)<1) {
 }
 ~~~
 
-## malloc()
+
+### snprintf()
+
+Use **snprintf** instead of **sprintf** to avoid buffer overflow.
+
+~~~{.c}
+char namestring[MAXSTRLEN];
+
+{ // code block write image name
+    int slen = snprintf(imname, STRINGMAXLEN_IMGNAME, "somefilename");
+    if(slen<1) {
+	print_ERROR("snprintf wrote <1 char");
+	abort(); // can't handle this error any other way
+    }
+    if(slen >= STRINGMAXLEN_IMGNAME) {
+	print_ERROR("snprintf string truncation");
+	abort(); // can't handle this error any other way
+    }
+} // end code block
+~~~
+
+
+
+### malloc()
 
 ~~~{.c}
 farray = (float*) malloc(sizeof(float)*10);
@@ -134,12 +218,13 @@ if(farray == NULL) {
 }
 ~~~
 
-## fopen()
+### fopen()
 
 ~~~{.c}
 fp_test = fopen("testfile.log", "w");
 if(fp_test == NULL) {
 	print_ERROR("Cannot open file testfile.log");
+	abort();
 }
 
 ~~~

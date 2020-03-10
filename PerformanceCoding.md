@@ -1,7 +1,7 @@
 # Performance Coding Tips
 
 
-## const and restrict
+## 1. const and restrict
 
 A few guidelines to provide information to the compiler (and the programmer).
 
@@ -26,13 +26,13 @@ errno_t examplefunction(
 ~~~
 
 
-## Function Attributes
+## 2. Function Attributes
 
 For details, see [GCC Common Function Attributes](https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html) 
 
 ### pure
 ~~~{.c}
-void __attribute__((pure)) myfunction()
+void __attribute__ ((pure)) myfunction()
 {
 	// function that has no observable effects on the state of the program other than to return a value
 }
@@ -40,7 +40,7 @@ void __attribute__((pure)) myfunction()
 
 ### hot
 ~~~{.c}
-void __attribute__((hot)) myfunction()
+void __attribute__ ((hot)) myfunction()
 {
 	// some performance-critical code
 }
@@ -48,7 +48,7 @@ void __attribute__((hot)) myfunction()
 
 ### cold
 ~~~{.c}
-void __attribute__((cold)) myfunction()
+void __attribute__ ((cold)) myfunction()
 {
 	// some non-performance-critical code
 }

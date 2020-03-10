@@ -357,3 +357,82 @@ The latency curve is in file:
 
 	$ echo "confupdate compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 	$ echo "runstart compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+	
+	
+	
+# AUTOMATIC SCRIPT
+
+All above commands can be run by feeding instructions to the scheduler.
+
+~~~
+#!/bin/bash
+
+function sendFPScmd {
+echo "SENDING: $1"
+echo "$1" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
+}
+
+
+
+# Fill up execution queue 2
+sendFPScmd "setqindex 2"
+# put execution queue on hold (priority = 0)
+sendFPScmd "setqprio 0"
+sendFPScmd "confwupdate acquWFS-2"
+sendFPScmd "runstart acquWFS-2"
+
+
+# Fill up execution queue 0
+sendFPScmd "setqindex 0"
+# run tasks with priority = 1 (highest priority first)
+sendFPScmd "setqprio 1"
+
+sendFPScmd "runstart DMcomb-01"
+
+sendFPScmd "setval streamDelay-01.dtus 10000"
+sendFPScmd "confwupdate streamDelay-01"
+
+sendFPScmd "runstart streamDelay-01"
+
+sendFPScmd "confwupdate simmvmgpu-2"
+sendFPScmd "runstart simmvmgpu-2"
+
+# launch queue 2
+sendFPScmd "queueprio 2 1"
+
+sendFPScmd "confwupdate mlat-2"
+
+
+
+sendFPScmd "waitonrunON"  
+# wait until RUN process complete to proceed to next one
+# marks start of sequential operation
+
+sendFPScmd "runstart mlat-2"
+sendFPScmd "waitonrunOFF"
+
+
+
+sendFPScmd "waitonrunON"
+
+# take zonal response matrix
+sendFPScmd "confwupdate acqlin_zRM-2"
+sendFPScmd "runstart acqlin_zRM-2"
+
+# take low-order modal RM
+sendFPScmd "confwupdate acqlin_loRM-2"
+sendFPScmd "runstart acqlin_loRM-2"
+
+# compute control matrix
+sendFPScmd "setval compfCM-2.upAlign ON"
+sendFPScmd "setval compfCM-2.upRMfiles ON"
+sendFPScmd "confwupdate compfCM-2"
+sendFPScmd "runstart compfCM-2"
+
+sendFPScmd "waitonrunOFF"
+
+# adopt control matrix
+cp conf-fCM-staged/shmim.contrM.fname.txt conf/shmim.aol2_contrM.fname.txt
+sendFPScmd "confwupdate loopRUN-2"
+
+~~~
