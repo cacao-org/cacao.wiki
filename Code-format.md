@@ -1,6 +1,6 @@
  # Code format (Proposal)
 
-This page needs to be moved to documentation when it will be finished
+:warning: This page needs to be moved to documentation when it will be finished
 
 Actually, developers use astyle or clang-format to automatically format code and enforce the style guide.
 
