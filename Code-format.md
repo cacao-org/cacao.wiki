@@ -1,65 +1,46 @@
- # Code format (Proposal)
-
-:warning: This page needs to be moved to documentation when it will be finished
-
-Actually, developers use astyle or clang-format to automatically format code and enforce the style guide.
-
-This is a proposal to find a code formatter which will be use automatically before each "git commit".
-
-I found more articles talking about clang-format than astyle so I need to find more information on it
-
-## astyle
-
-Project: http://astyle.sourceforge.net/
-
-**AStyle** can be customized in great detail for C / C++ and Java (and others too): astyle.sourceforge.net/astyle.html
-
-This is a source code formatting tool.
-
-It can be integrated with Visual Studio, Emacs, Vim (and others) and can format just the selected lines (or with git/svn to format some diff).
-
-A proposed configuration:
-
-* -A14: Google style formatting/indenting. Attached braces, indented class modifiers.
+# Code Style
+ 
+ Recommended code style (using astyle notations) :
+ 
+* -A1: Allman style uses broken braces.
 * -s4: 4 space indent
 * -U: Remove unnecessary space padding around parenthesis..
-* -p: Insert space padding around operators.    
+* -p: Insert space padding around operators. 
 * -j: Add braces to unbraced one line conditional statements.
+* -xC80 : maximum 80 char per line
 * -xG: Indent 'class' and 'struct' access modifiers, 'public:', 'protected:' and 'private:', one half indent.
 * -S: Indent 'switch' blocks so that the 'case X:' statements are indented in the switch block. The entire case block is indented.
 * -k3: Attach a pointer or reference operator (*, &, or ^) to the variable name (right).
+ 
+ Code style can be achieved with the **astyle** command :
+ 
+~~~
+astyle -A1 -s4 -U -p -j -xC80 -xG -S -k3
+~~~
+ 
+Can also be integrated with Visual Studio, Emacs, Vim (and others) and can format just the selected lines (or with git/svn to format some diff).
 
-## clang-format
+To set up as a github pre-commit hook, create/edit file .git/hooks/pre-commit :
 
-**clang-format** is a powerful command line tool bundled with the clang compiler which handles even the most obscure language constructs in a coherent way.
+~~~
+#!/bin/bash
 
-It can also be integrated with Visual Studio, Emacs, Vim (and others) and can format just the selected lines (or with git/svn to format some diff).
+ASTYLEOPTIONS="-A1 -s4 -U -p -j -xC80 -xG -S -k3"
 
-It can be configured with a variety of options listed here: http://clang.llvm.org/docs/ClangFormatStyleOptions.html.
+RETURN=0
 
-When using config files (named .clang-format) styles can be per directory - the closest such file in parent directories shall be used for a particular file.
+ASTYLECMD=$(which astyle)
+if [ $? -ne 0 ]; then
+	echo "[!] astyle not installed. Unable to check source file format policy." >&2
+	exit 1
+fi
 
-Styles can be inherited from a preset (say LLVM or Google) and can later override different options
+FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "\.(c|cpp|h)$")
+for FILE in $FILES; do
+	$ASTYLECMD $ASTYLEOPTIONS $FILE -n
+done
 
-It is used by Google and others and is production ready.
+exit $RETURN
+~~~
 
-clang-format provides a number of useful options not supported by astyle.
-
-Some examples:
-
-* Reordering include statements.
-* Reformatting constructor initializers.
-* Aligned assignments.
-* Aligned declarations.
-* Aligned end-of-line comments.
-* Adding/fixing end-of-namespace comments
-
-see also: https://embeddedartistry.com/blog/2017/10/23/creating-and-enforcing-a-coding-standard-with-clang-format
-
-## Uncrustify
-
-Uncrustify has a lot of configurable options. But I didn't spend time on it.
-
-## Git precommit hooks
-
-When the good tool will be found, it will be integrated in each submodule to be sure that the code is compliant to chosen conventions
+Note that **clang-format**, **uncrustify** may also be configured accordingly.
