@@ -14,15 +14,15 @@
  
  Code style can be achieved with the **astyle** command :
  
-~~~
+~~~bash
 astyle -A1 -s4 -U -p -j -xC80 -xG -S -k3
 ~~~
  
 Can also be integrated with Visual Studio, Emacs, Vim (and others) and can format just the selected lines (or with git/svn to format some diff).
 
-To set up as a github pre-commit hook, create/edit file .git/hooks/pre-commit :
+To set up as a github pre-commit hook, create/edit file .git/hooks/pre-commit : (don't forget to add exec permission)
 
-~~~
+~~~bash
 #!/bin/bash
 
 ASTYLEOPTIONS="-A1 -s4 -U -p -j -xC80 -xG -S -k3"
