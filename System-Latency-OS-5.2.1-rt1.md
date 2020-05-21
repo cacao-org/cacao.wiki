@@ -1,6 +1,6 @@
 # Tools
 
-Latency tests use rt-tests' cyclictest to depoy as many threads as there are cores. Stress tests (heavy load) use stress-ng.
+Latency tests use rt-tests' cyclictest to deploy as many threads as there are cores. Stress tests (heavy load) use stress-ng.
 Test script is in bin directory:
 
     runtestrt XXXX Y

@@ -5,6 +5,7 @@
 - Real-time OS Benchmarks:
 	- [System Latency (kernel 4.18 lowlatency)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-4.18.0-25-lowlatency)
 	- [System Latency (kernel 5.2.1 realtime)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.2.1-rt1)
+	- [System Latency (kernel 5.6.10 realtime)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.6.10-rt5)
 
 - [GPU drivers and tools](https://github.com/cacao-org/cacao/wiki/GPU-tools)
 
