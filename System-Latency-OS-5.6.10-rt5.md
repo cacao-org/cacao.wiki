@@ -88,6 +88,7 @@ echo 950000 | sudo tee /proc/sys/kernel/sched_rt_runtime_us
 
 [CURRENT]
 `runtestrt` automatically detects a `cset` named "user" and runs everything on it - stressors and monitors.
+
 ----
 [NOT USED] In case of using `isolcpus` we move our login shell onto the isolated CPUs, and set its scheduling policy to `SCHED_RR`. `SCHED_RR` is required for children to access all isolated CPUs and not just the first one. But this is dangerous... as the stressors become RT priority, and can lock us out of the machine due to them consuming all kernel time. This is not entirely debugged.
 
