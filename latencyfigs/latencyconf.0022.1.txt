@@ -1,6 +1,8 @@
 Linux scexaortc 5.6.10-rt5 #1 SMP PREEMPT_RT Tue May 19 07:53:57 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
-30 threads
-LOOPS = 900000
+20 cores
+CSET = 0-20
+DURATION = 4 sec
+LOOPS = 20000
 MLOCK = 0
 INTV  = 200
-PRIO  = 90
+PRIO  = 91
