@@ -56,43 +56,43 @@ Error codes should be included in CLIcore.h, as follows:
 
 # 2. Handling errors
 
-The print_WARNING and print_ERROR macros are provided in CLIcore.h 
+The PRINT_WARNING and PRINT_ERROR macros are provided in CLIcore.h 
  
- ## 2.1. print_ERROR
+ ## 2.1. PRINT_ERROR
  
 ~~~{.c}
 PRINT_ERROR();
 ~~~
 
-**print_ERROR** records the current state of the program (testpoint), which is displayed upon calling **abort()**. It is recommended to call abort() after print_ERROR, as this macro is intended for error conditions that cannot be handled otherwise. 
+**PRINT_ERROR** records the current state of the program (testpoint), which is displayed upon calling **abort()**. It is recommended to call abort() after PRINT_ERROR, as this macro is intended for error conditions that cannot be handled otherwise. 
 
 
-## 2.2. print_WARNING
+## 2.2. PRINT_WARNING
 
 ~~~{.c}
 PRINT_WARNING();
 ~~~
 
-Use **print_WARNING** to issue warning and continue execution.
+Use **PRINT_WARNING** to issue warning and continue execution.
 
 
 
 ## 2.3. Examples
 
 ~~~{.c}
-print_WARNING("something is not quite right");
+PRINT_WARNING("something is not quite right");
 
 if(a<0)
-print_WARNING("a should be positive, but a = %f", a);
+PRINT_WARNING("a should be positive, but a = %f", a);
 
 if(a<0) {
-print_ERROR("a has to be positive, but a = %f", a);
+PRINT_ERROR("a has to be positive, but a = %f", a);
 abort();
 }
 
 ~~~
 
-Note that print_ERROR can be followed by abort() if the error cannot be handled otherwise. 
+Note that PRINT_ERROR can be followed by abort() if the error cannot be handled otherwise. 
 
 
 
@@ -174,7 +174,7 @@ if(fscanfcnt == EOF) {
 
 ~~~{.c}
 if(system("ls") != 0) {
-	print_ERROR("system() returns non-zero value");
+	PRINT_ERROR("system() returns non-zero value");
 }
 ~~~
 
@@ -182,7 +182,7 @@ if(system("ls") != 0) {
 
 ~~~{.c}
 if(sprintf(name, "image1", loop)<1) {
-    print_ERROR("sprintf wrote <1 char");
+    PRINT_ERROR("sprintf wrote <1 char");
 }
 ~~~
 
@@ -197,11 +197,11 @@ char namestring[MAXSTRLEN];
 { // code block write image name
     int slen = snprintf(imname, STRINGMAXLEN_IMGNAME, "somefilename");
     if(slen<1) {
-	print_ERROR("snprintf wrote <1 char");
+	PRINT_ERROR("snprintf wrote <1 char");
 	abort(); // can't handle this error any other way
     }
     if(slen >= STRINGMAXLEN_IMGNAME) {
-	print_ERROR("snprintf string truncation");
+	PRINT_ERROR("snprintf string truncation");
 	abort(); // can't handle this error any other way
     }
 } // end code block
@@ -215,7 +215,7 @@ char namestring[MAXSTRLEN];
 int msize=10;
 farray = (float*) malloc(sizeof(float)*msize);
 if(farray == NULL) {
-	print_ERROR("malloc returns NULL pointer, size %d", msize);
+	PRINT_ERROR("malloc returns NULL pointer, size %d", msize);
 	abort(); // or handle error in other ways
 }
 ~~~
@@ -225,7 +225,7 @@ if(farray == NULL) {
 ~~~{.c}
 fp_test = fopen("testfile.log", "w");
 if(fp_test == NULL) {
-	print_ERROR("Cannot open file testfile.log");
+	PRINT_ERROR("Cannot open file testfile.log");
 	abort();
 }
 
