@@ -216,16 +216,12 @@ Lets confirm we are ready to go :
     
 You should see "Settings OK".
 
-To run the setup:
+To run the setup, create  terminal window for fpsCTRL and run cacao-setup:
 
-    $ cacao-setup cacaoloop01
+    $ xterm -geometry 160x40 -hold -e 'tty > tty.dat; bash' &
+    $ cacao-setup -y $(<tty.dat) cacaoloop01
 
-The setup command starts a milk-fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. The easiest way to inspect these processes is to run milk-fpsCTRL:
-
-    $ milk-fpsCTRL
-
-Note: Type "x" to exit fpsCTRL
-
+The setup command starts a milk-fpsCTRL instance, as well as a process configuration instance for each of the FPS processes enabled. 
 
 To list tmux sessions :
 

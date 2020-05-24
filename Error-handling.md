@@ -212,9 +212,11 @@ char namestring[MAXSTRLEN];
 ### malloc()
 
 ~~~{.c}
-farray = (float*) malloc(sizeof(float)*10);
+int msize=10;
+farray = (float*) malloc(sizeof(float)*msize);
 if(farray == NULL) {
-	print_ERROR("malloc returns NULL pointer");
+	print_ERROR("malloc returns NULL pointer, size %d", msize);
+	abort(); // or handle error in other ways
 }
 ~~~
 
