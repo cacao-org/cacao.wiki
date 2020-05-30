@@ -5,10 +5,12 @@ cacao runs under linux on x86 systems.
 
 ## 1.1. Setting CPU frequency with Turbo Boost (INTEL CPUs)
 
-Note: turbostat and cpupower may not install on custom compiled kernels. To change CPU settings, user can also read/write into /sys/devices/system/cpu. For example:
+Note: `turbostat`, `cpupower`, `linux-tools` will not install on custom compiled kernels, making this section not applicable.  
+To change CPU settings, user can also read/write into /sys/devices/system/cpu. For example:
 
     echo "performance" | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 
+For more info on performance tune ups with RT kernels, check the latest test page [System Latency (kernel 5.6.10 realtime)](https://github.com/cacao-org/cacao/wiki/System-Latency-OS-5.6.10-rt5).
 
 
 Install packages:
@@ -52,9 +54,28 @@ Create sym link :
     sudo ln -s /home/scexao/src/rt-tests/cyclictest /usr/local/bin/
 
 
-# 1.4. trace-cmd and kernelShark
+## 1.4. trace-cmd and kernelShark
 
 [KernelShark](http://rostedt.homelinux.com/kernelshark/) is a frontend reader/visualizer for trace-cmd output.
+
+## Misc persistent config tweaks
+
+Disable all form of sleep modes:
+
+	sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+	
+Tone down the jounaling by making the following amends in `/etc/systemd/journald.conf`:
+
+	MaxLevelStore=warning
+	MaxLevelSyslog=warning
+	MaxLevelKMsg=warning
+	MaxLevelConsole=notice
+	MaxLevelWall=crit
+
+
+source: https://coreos.com/blog/eliminating-journald-delays-part-1.html
+
+
 
 
 ---

@@ -1,13 +1,14 @@
 
 
 
-This page is frequently updated and tested for recent kernel and driver versions. Current instructions were updated and tested on July 15, 2019 for system configuration:
+This page is frequently updated and tested for recent kernel and driver versions. Current instructions were updated and tested on May 29, 2020 for system configuration:
 
 ```
-Ubuntu 19.04 (Server)
-Linux 5.2.1-rt1 #1 SMP PREEMPT RT Mon Jul 15 06:56:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
-cuda_10.1.168_418.67
-magma-2.5.1-alpha1
+Ubuntu 20.04 (Server)
+Linux 5.6.10-rt5
+nvidia 440.82
+cuda_10.2.89
+magma-2.5.3
 ```
 Steps and commands may vary for other configurations.
 
@@ -20,14 +21,14 @@ Post questions on the [RTC config chat room](https://gitter.im/cacao-org/RTCconf
 
 ## 1.1. Blacklist Nvidia nouveau driver
 
-    echo blacklist nouveau > /etc/modprobe.d/blacklist-nvidia-nouveau.conf
-    echo options nouveau modeset=0 >> /etc/modprobe.d/blacklist-nvidia-nouveau.conf
+    echo "blacklist nouveau" | sudo tee /etc/modprobe.d/blacklist-nvidia-nouveau.conf
+    echo "options nouveau modeset=0" | sudo tee -a /etc/modprobe.d/blacklist-nvidia-nouveau.conf
 
 Confirm the content of the new modprobe config file:
 
     cat /etc/modprobe.d/blacklist-nvidia-nouveau.conf
-    #> blacklist nouveau
-    #> options nouveau modeset=0
+    	blacklist nouveau
+    	options nouveau modeset=0
 
 
 Regenerate initramfs: 
@@ -39,19 +40,18 @@ Then reboot.
 ## 1.2. Install driver
 
     cd $HOME
-    mkdir -p soft
-    cd soft
-    wget us.download.nvidia.com/XFree86/Linux-x86_64/430.34/NVIDIA-Linux-x86_64-430.34.run
-    chmod +x NVIDIA-Linux-x86_64-430.34.run 
-    ./NVIDIA-Linux-x86_64-430.34.run -x
-    sudo -i
-    cd /home/scexao/soft/NVIDIA-Linux-x86_64-430.34/
-    export IGNORE_PREEMPT_RT_PRESENCE=1
-    ./nvidia-installer
+    mkdir -p soft && cd soft
+    wget http://us.download.nvidia.com/XFree86/Linux-x86_64/440.82/NVIDIA-Linux-x86_64-440.82.run
+    chmod +x NVIDIA-Linux-x86_64-440.82.run
+    ./NVIDIA-Linux-x86_64-440.82.run -x
+    cd /home/scexao/soft/NVIDIA-Linux-x86_64-440.82/
+    sudo IGNORE_PREEMPT_RT_PRESENCE=1 ./nvidia-installer
 
-If prompted, answer as follows:
+If prompted (depends on version), answer as follows:
+
 - "Register kernel module" -> **NO**
 - "Unable to find 32bit install" -> **OK**
+- "Install 32 bit compatibility" -> **NO**
 - "An incomplete installation of libglvnd was found. All of the essential libglvnd libraries are present, but one or more optional components are missing. Do  you want to install a full copy of libglvnd? This will overwrite any existing libglvnd libraries." -> **Install and Overwrite**
 - "Would you like to run the nvidia-xconfig utility to automatically update your X configuration file so that the NVIDIA X driver will be used when you restart X?  Any pre-existing X configuration file will be backed up." -> **NO**
 
@@ -65,35 +65,71 @@ If prompted, answer as follows:
 Check which version to use on the nvidia CUDA website, and follow instructions for runtime(local) installer:
 
     cd ${HOME}/soft
-    wget https://developer.nvidia.com/compute/cuda/10.1/Prod/local_installers/cuda_10.2.89_440.33.01_linux.run
+    wget https://developer.download.nvidia.com/compute/cuda/10.2/Prod/local_installers/cuda_10.2.89_440.33.01_linux.run
     chmod +x cuda_10.2.89_440.33.01_linux.run
 
 Run the installer:
 
     sudo ./cuda_10.2.89_440.33.01_linux.run
+    
+**Note** CUDA may refuse to install - it usually requires a `gcc` a few versions back of the system's. See 2.1.1 below.
 
-- accept EULA
-- unselect nvidia driver (already installed)
-- select install
+- Accept EULA
+- Unselect nvidia driver (already installed)
+- Select install
 
-NOTE: these lines have been added to profile file:
+**Note**: these lines have been added to profile file:
 ```
 export PATH=$PATH:/usr/local/cuda-10.1/bin
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/cuda-10.1/lib64
 ```
 
-Note: To uninstall the CUDA Toolkit, run the uninstall script in /usr/local/cuda-10.q/bin
+**Note**: To uninstall the CUDA Toolkit, run the uninstall script in /usr/local/cuda-10.q/bin
+
+### 2.1.1 Installing alternatives
+
+In case the system's `gcc` is too recent. This is the case on Ubuntu 20.04 (`gcc` suite v9, with CUDA compiling with `gcc` suite up to 8.). Change the 9s in what's below with the system versions, and the 8s with the CUDA-required version.
+
+	SYSTEM=9
+	CUDA_WANTS=8
+	sudo apt install gcc-$CUDA_WANTS g++-$CUDA_WANTS gfortran-$CUDA_WANTS gfortran
+	sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-$SYSTEM $SYSTEM
+	sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-$SYSTEM $SYSTEM
+	sudo update-alternatives --install /usr/bin/gfortran f95 /usr/bin/gfortran-$SYSTEM $SYSTEM
+	sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-$CUDA_WANTS $CUDA_WANTS
+	sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-$CUDA_WANTS $CUDA_WANTS
+	sudo update-alternatives --install /usr/bin/gfortran gfortran /usr/bin/gfortran-$CUDA_WANTS $CUDA_WANTS
+	
+Switch the system to `$CUDA_WANTS` version:
+
+	sudo update-alternatives --set g++ /usr/bin/g++-$CUDA_WANTS
+ 	sudo update-alternatives --set gcc /usr/bin/gcc-$CUDA_WANTS
+	sudo update-alternatives --set gfortran /usr/bin/gfortran-$CUDA_WANTS
+	
+After installing CUDA, revert:
+
+	sudo update-alternatives --auto g++
+	sudo update-alternatives --auto gcc
+	sudo update-alternatives --auto gfortran
 
 
 ## 2.2. Test
 
-Check CUBLAS performance
+To run a given CUDA sample test:
 
-    cd /home/scexao/NVIDIA_CUDA-10.1_Samples/0_Simple/matrixMulCUBLAS
-    make
-    ./matrixMulCUBLAS 
+    cd /usr/local/cuda/samples/**X_XXX**/**TestName**
+    sudo make
+    ./**TestName**
 
-Output:
+We recommend to run the following to check everything is fine:
+
+- `1_Utilities/deviceQuery`
+- `1_Utilities/bandwidthTest`
+- `1_Utilities/p2pBandwidthLatencyTest`
+- `0_Simple/matrixMulCUBLAS`
+- `0_Simple/simpleMultiGPU`
+
+Output for `0_Simple/matrixMulCUBLAS`:
 
 ```
 [Matrix Multiply CUBLAS] - Starting...
@@ -119,13 +155,14 @@ NOTE: To run graphics examples:
 
 ## 3.1. Installation
 
-### Install OpenBLAS, LAPACK, and gfortran:
+### Alternative 1: Install OpenBLAS, LAPACK, and gfortran:
 
     sudo apt-get install libopenblas-base libopenblas-dev
     sudo apt-get install liblapack-dev
     sudo apt install gfortran
 
 Select the compute capability for GPU(s) installed on your system. See table below for examples.
+The `deviceQuery` CUDA sample will indicate those values for the GPUs in the system.
 
 GPU | Compute capability   | Architecture
 ------|-----------------------------------|---------------
@@ -137,23 +174,23 @@ GTX980Ti    |  5.2  | Maxwell
 Install magma:
 
     cd ${HOME}/soft
-    wget icl.utk.edu/projectsfiles/magma/downloads/magma-2.5.2.tar.gz
-    gunzip magma-2.5.2.tar.gz
-    tar -xvf magma-2.5.2.tar
-    cd magma-2.5.2
+    wget icl.utk.edu/projectsfiles/magma/downloads/magma-2.5.3.tar.gz
+    gunzip magma-2.5.3.tar.gz
+    tar -xvf magma-2.5.3.tar
+    cd magma-2.5.3
     mkdir build
     cd build
     cmake -DGPU_TARGET='sm_75,sm_61,sm_52' ..
-    make -j20
+    make -j $(nproc)
     sudo make install
 
-Add to .bashrc:
+Add to `.bashrc` or `.profile`:
 ```
 export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
 ```
 
-### Install using MKL from anaconda:  
+### Alternative 2: Install using MKL from anaconda:  
 
 #### Install gfortran:
 
