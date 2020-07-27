@@ -40,6 +40,24 @@ Useful tools that can be run anytime :
 To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
 
+---
+
+# QUICK START
+
+
+Download cacaoloop-ex01-conf directory
+
+Then run :
+
+    $ cacao-task-manager cacaoloop01-ex01
+
+Run again with -x option to advance.
+
+
+
+
+---
+
 
 
 # PART 1: Seting up the linear hardware simulator
@@ -353,9 +371,9 @@ The latency curve is in file:
 
 	$ echo "confupdate compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
 	$ echo "runstart compfCM-2" >> ${MILK_SHM_DIR}/cacaoloop01_fpsCTRL.fifo
-	
-	
-	
+
+
+
 # AUTOMATIC SCRIPT
 
 All above commands can be run by feeding instructions to the scheduler.
@@ -400,7 +418,7 @@ sendFPScmd "confwupdate mlat-2"
 
 
 
-sendFPScmd "waitonrunON"  
+sendFPScmd "waitonrunON"
 # wait until RUN process complete to proceed to next one
 # marks start of sequential operation
 
