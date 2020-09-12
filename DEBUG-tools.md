@@ -5,7 +5,6 @@
 
 The standard tool is gdb (GNU Debugger) : https://www.gnu.org/software/gdb/
 
-There are a lot of stuff to write on it, it's really a powerful tool, there are a lot of tutorials on the web. I will write something on basic commands to know later 
 
 
 ## 2. Using memcheck

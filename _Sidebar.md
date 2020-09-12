@@ -16,7 +16,7 @@
 ## Coding standards for developers
 
 - [Code format](https://github.com/cacao-org/cacao/wiki/Code-format)
-- [Debug practices](https://github.com/cacao-org/cacao/wiki/DEBUG-practices)
+- [Debug tools](https://github.com/cacao-org/cacao/wiki/DEBUG-tools)
 - [Error handling](https://github.com/cacao-org/cacao/wiki/Error-handling)
 - [IO conventions](https://github.com/cacao-org/cacao/wiki/milk-cacao-IO-conventions)
 - [loading data streams](https://github.com/cacao-org/cacao/wiki/Stream-data-location-and-loading-conventions)
