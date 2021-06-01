@@ -1,5 +1,9 @@
 # Running a cacao loop: example 01
 
+THIS PAGE IS NOT UP-TO-DATE. 
+
+***
+
 
 With this first example, we will be running an AO loop and the corresponding linear hardware simulator (LHS). The LHS function is to simulate hardware, and compute WFS signals from DM state. The AO loop, in turn will process WFS signals and issue commands to the DM.
 
