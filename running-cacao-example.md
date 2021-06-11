@@ -1,7 +1,7 @@
 # 1. Running a cacao loop: example
 
 
-## 1.1. Conventions, useful tools
+## 1.1 Conventions, useful tools
 
 
 Let us first define the following terms:
@@ -37,7 +37,7 @@ To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
 
 
-# 1.2. Selecting Example
+# 1.2 Selecting Example
 
 Example files are part of source code. Check file README.md for details:
 
@@ -47,4 +47,15 @@ Examples are numbered. To select example 01 :
 
 	$ cd AOloop-cacao
 	$ rsync -au --progress $MILK_ROOT/plugins/cacao-src/AOloopControl/examples/cacaoloop-ex01-conf .
+
+For a snapshot of tasks configured in the example :
+
+	$ cacao-task-manager cacaoloop-ex01
+
+
+# 1.3 Running Example
+
+Follow instructions in file README.md in example conf directory :
+
+	$ more cacaoloop-ex01-conf/README.md
 
