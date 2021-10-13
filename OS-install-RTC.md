@@ -156,7 +156,7 @@ Save the `.config` file from the TUI, exit, and proceed to compile the patched k
     sudo make INSTALL_MOD_STRIP=1 modules_install -j $(nproc)
     sudo make install
 
-**Note** the `INSTALL_MOD_STRIP is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
+**Note** the `INSTALL_MOD_STRIP` is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
 **Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
 
 ### Removing undesired hand-compiled kernels
