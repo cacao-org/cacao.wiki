@@ -125,24 +125,29 @@ And the corresponding patch, found on https://wiki.linuxfoundation.org/realtime/
 
 Unpack the archives and patch the Linux kernel:
 
-    xz -cd linux-5.6.10.tar.xz | tar xvf -
-    cd linux-5.6.10
-    xzcat ../patch-5.6.10-rt5.patch.xz | patch -p1
+```bash
+xz -cd linux-5.6.10.tar.xz | tar xvf -
+cd linux-5.6.10
+xzcat ../patch-5.6.10-rt5.patch.xz | patch -p1
+```
 
 ## 3.4. Kernel compilation
 
 Pre-requisites to compile kernel:
 
-    sudo apt install make libelf-dev libncurses-dev flex bison libssl-dev wget build-essential linux-source fakeroot libncurses5-dev ccache
+```bash
+sudo apt install make libelf-dev libncurses-dev flex bison libssl-dev wget build-essential linux-source fakeroot libncurses5-dev ccache
+```
 
 Before compiling the kernel, we need to configure which modules are to be included and which ones are to be left out.  
 There are many ways to go about doing this.  
 
 An easy and straightforward way to do this is to first copy your existing kernel config file and then use ‘menuconfig’ to make changes (if necessary). This is the fastest way to do it and probably, the safest.
 
-
-    cp /boot/config-$(uname -r) .config 
-    make menuconfig
+```bash
+cp /boot/config-$(uname -r) .config 
+make menuconfig
+```
     
 Here are the used modifications:
 
@@ -167,7 +172,7 @@ Save the `.config` file from the TUI, exit, and proceed to compile the patched k
 **Note** the `INSTALL_MOD_STRIP` is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
 **Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
 
-**Note 2** If make modules_install fails early on, could be a trust issue:
+**Note 2** If `make` or `make modules_install` fails early on, could be a trust issue:
 https://stackoverflow.com/questions/61276877/attempting-to-install-new-kernel-error-modules-order-makefile-error-2
 
 ### Removing undesired hand-compiled kernels
@@ -181,7 +186,6 @@ Locate files for a given kernel
 	locate -b -e 5.X.X-my-kernel
 	
 And remove
-
 	locate -b -e 5.X.X-my-kernel | xargs -p sudo rm -r
 	
 These patterns can be manually checked, but `locate` usually works fine:
@@ -196,6 +200,17 @@ These patterns can be manually checked, but `locate` usually works fine:
 Don't forget to
 
 	sudo update-grub
+
+### Compile cpupower
+
+`cpupower` is a very convenient tool for managing cpu performance, frequency profiles, C-states, etc, but does not ship with hand-compiled / RT patched kernels. But we can compile it manually.
+
+```bash
+sudo apt install libpci-dev
+cd linux-5.6.10/tools/power/cpupower
+make
+sudo make install
+```
 
 ## 3.5. Reboot
 
