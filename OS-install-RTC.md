@@ -23,6 +23,14 @@ Before proceeding, we will need to check intercompatibility between these elemen
 - NVIDIA driver 440.82
 - CUDA 10.2
 
+And also (Oct 2021):
+
+- Ubuntu 20.04 LTS (based on Kernel 5.4.0-generic)
+- Kernel 5.10.73 (Oct 13 2021)
+- PREEMPT_RT 5.10.73-rt54 (Oct 16 2021)
+- NVIDIA driver 470.74
+- CUDA 11.4
+
 Try to keep the kernel version in the distribution and the kernel you willl compile as close as possible.
 
 ---
@@ -104,13 +112,13 @@ See these links:
 ## 3.2. Getting the sources
 
 URLs here tend to changes as kernels are moved into "older" folders.  
-Get latest kernel (here 5.6.10), found on https://www.kernel.org/:
+Get latest kernel (here 5.6.10), found on https://www.kernel.org/. **Check the following URLs for the current/latest RT patch you want**:
 
-    wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.6.10.tar.xz
+    wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.XX.XX.tar.xz # Substitute XXs.
 
 And the corresponding patch, found on https://wiki.linuxfoundation.org/realtime/start:
 
-    wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.6/patch-5.6.10-rt5.tar.xz
+    wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.XX/patch-5.XX.XX-rtXX.patch.xz # Substitute XXs.
 
 
 ## 3.3. Patching the kernel
@@ -158,6 +166,9 @@ Save the `.config` file from the TUI, exit, and proceed to compile the patched k
 
 **Note** the `INSTALL_MOD_STRIP` is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
 **Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
+
+**Note 2** If make modules_install fails early on, could be a trust issue:
+https://stackoverflow.com/questions/61276877/attempting-to-install-new-kernel-error-modules-order-makefile-error-2
 
 ### Removing undesired hand-compiled kernels
 
