@@ -170,10 +170,8 @@ Save the `.config` file from the TUI, exit, and proceed to compile the patched k
     sudo make install
 
 **Note** the `INSTALL_MOD_STRIP` is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
-**Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
 
-**Note 2** If `make` or `make modules_install` fails early on, could be a trust issue:
-https://stackoverflow.com/questions/61276877/attempting-to-install-new-kernel-error-modules-order-makefile-error-2
+**Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
 
 ### Removing undesired hand-compiled kernels
 
