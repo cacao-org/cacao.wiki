@@ -6,20 +6,20 @@
 
 Let us first define the following terms:
 
-    <workdirectory>    
+    <workdirectory>
     	example value: "AOloop-cacao"
         User-created work directory from which commands are executed by default
 
-    <AOloopdirectory>  
+    <AOloopdirectory>
     	example value: "linsimtest1"
         Created by cacao-setup within workdirectory
         Directory name is user-specified by ENV CACAO_WORKDIR
-        
+
     <loopname>
         example: "linsimtest1"
         User-defined AO loop name
 
-    
+
 
 In this document:
 - Commands are preceded by $
@@ -27,10 +27,10 @@ In this document:
 
 Useful tools that can be run anytime :
 
-    $ streamCTRL  # inspect/control current data streams 
-    $ procCTRL    # inspect/control current processes 
-    $ fpsCTRL     # inspect/control current function parameter strucutures
-    $ tmux ls     # list tmux sessions
+    $ milk-streamCTRL  # inspect/control current data streams
+    $ milk-procCTRL    # inspect/control current processes
+    $ milk-fpsCTRL     # inspect/control current function parameter strucutures
+    $ tmux ls          # list tmux sessions
 
 To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
