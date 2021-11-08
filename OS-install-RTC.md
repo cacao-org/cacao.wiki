@@ -23,6 +23,14 @@ Before proceeding, we will need to check intercompatibility between these elemen
 - NVIDIA driver 440.82
 - CUDA 10.2
 
+And also (Oct 2021):
+
+- Ubuntu 20.04 LTS (based on Kernel 5.4.0-generic)
+- Kernel 5.10.73 (Oct 13 2021)
+- PREEMPT_RT 5.10.73-rt54 (Oct 16 2021)
+- NVIDIA driver 470.74
+- CUDA 11.4
+
 Try to keep the kernel version in the distribution and the kernel you willl compile as close as possible.
 
 ---
@@ -104,37 +112,42 @@ See these links:
 ## 3.2. Getting the sources
 
 URLs here tend to changes as kernels are moved into "older" folders.  
-Get latest kernel (here 5.6.10), found on https://www.kernel.org/:
+Get latest kernel (here 5.6.10), found on https://www.kernel.org/. **Check the following URLs for the current/latest RT patch you want**:
 
-    wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.6.10.tar.xz
+    wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.XX.XX.tar.xz # Substitute XXs.
 
 And the corresponding patch, found on https://wiki.linuxfoundation.org/realtime/start:
 
-    wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.6/patch-5.6.10-rt5.tar.xz
+    wget http://cdn.kernel.org/pub/linux/kernel/projects/rt/5.XX/patch-5.XX.XX-rtXX.patch.xz # Substitute XXs.
 
 
 ## 3.3. Patching the kernel
 
 Unpack the archives and patch the Linux kernel:
 
-    xz -cd linux-5.6.10.tar.xz | tar xvf -
-    cd linux-5.6.10
-    xzcat ../patch-5.6.10-rt5.patch.xz | patch -p1
+```bash
+xz -cd linux-5.6.10.tar.xz | tar xvf -
+cd linux-5.6.10
+xzcat ../patch-5.6.10-rt5.patch.xz | patch -p1
+```
 
 ## 3.4. Kernel compilation
 
 Pre-requisites to compile kernel:
 
-    sudo apt install make libelf-dev libncurses-dev flex bison libssl-dev wget build-essential linux-source fakeroot libncurses5-dev ccache
+```bash
+sudo apt install make libelf-dev libncurses-dev flex bison libssl-dev wget build-essential linux-source fakeroot libncurses5-dev ccache
+```
 
 Before compiling the kernel, we need to configure which modules are to be included and which ones are to be left out.  
 There are many ways to go about doing this.  
 
 An easy and straightforward way to do this is to first copy your existing kernel config file and then use ‘menuconfig’ to make changes (if necessary). This is the fastest way to do it and probably, the safest.
 
-
-    cp /boot/config-$(uname -r) .config 
-    make menuconfig
+```bash
+cp /boot/config-$(uname -r) .config 
+make menuconfig
+```
     
 Here are the used modifications:
 
@@ -156,7 +169,9 @@ Save the `.config` file from the TUI, exit, and proceed to compile the patched k
     sudo make INSTALL_MOD_STRIP=1 modules_install -j $(nproc)
     sudo make install
 
-**Note** the `INSTALL_MOD_STRIP is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
+**Note** the `INSTALL_MOD_STRIP` is important - it shrinks the initial ramdisk size by ~90%. In some cases, when not used, the initial ramdisk would not load and the patched kernel would not boot.
+
+**Note2** if `make modules_install` crashes, comment the `CONFIG_SYSTEM_TRUSTED_KEYS` line from the `.config`.
 
 ### Removing undesired hand-compiled kernels
 
@@ -169,7 +184,6 @@ Locate files for a given kernel
 	locate -b -e 5.X.X-my-kernel
 	
 And remove
-
 	locate -b -e 5.X.X-my-kernel | xargs -p sudo rm -r
 	
 These patterns can be manually checked, but `locate` usually works fine:
@@ -184,6 +198,17 @@ These patterns can be manually checked, but `locate` usually works fine:
 Don't forget to
 
 	sudo update-grub
+
+### Compile cpupower
+
+`cpupower` is a very convenient tool for managing cpu performance, frequency profiles, C-states, etc, but does not ship with hand-compiled / RT patched kernels. But we can compile it manually.
+
+```bash
+sudo apt install libpci-dev
+cd linux-5.6.10/tools/power/cpupower
+make
+sudo make install
+```
 
 ## 3.5. Reboot
 

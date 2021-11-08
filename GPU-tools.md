@@ -164,11 +164,13 @@ NOTE: To run graphics examples:
 Select the compute capability for GPU(s) installed on your system. See table below for examples.
 The `deviceQuery` CUDA sample will indicate those values for the GPUs in the system.
 
-GPU | Compute capability   | Architecture
-------|-----------------------------------|---------------
-RTX2080Ti  |  7.5     | Turing
-GTX1080Ti  | 6.1   | Pascal
-GTX980Ti    |  5.2  | Maxwell
+| GPU       | Compute capability  | Architecture |
+| --------- | ------------------- | ------------ |
+| RTX A6000 | 8.6 (Req. CUDA 11+) | Ampere       |
+| RTX3080Ti | 8.6                 | Ampere       |
+| RTX2080Ti | 7.5                 | Turing       |
+| GTX1080Ti | 6.1                 | Pascal       |
+| GTX980Ti  | 5.2                 | Maxwell      |
 
 
 Install magma:
