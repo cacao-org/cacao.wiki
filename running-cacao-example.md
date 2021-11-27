@@ -45,6 +45,7 @@ Example files are part of source code. Check file README.md for details:
 
 Examples are numbered. To select example 01 :
 
+    $ mkdir AOloop-cacao
 	$ cd AOloop-cacao
 	$ rsync -au --progress $MILK_ROOT/plugins/cacao-src/AOloopControl/examples/cacaoloop-ex01-conf .
 
@@ -58,4 +59,14 @@ For a snapshot of tasks configured in the example :
 Follow instructions in file README.md in example conf directory :
 
 	$ more cacaoloop-ex01-conf/README.md
+
+Quick summary of steps :
+
+    $ cacao-task-manager -X 3 cacaoloop-ex01
+    $ cp cacaoloop-ex01-conf/aorunscript .
+    $ ./aorunscript
+
+
+
+
 
