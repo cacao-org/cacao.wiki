@@ -37,7 +37,7 @@ To exit streamCTRL, procCTRL or fpsCTRL, type "x".
 
 
 
-# 1.2 Selecting Example
+# 1.2 Selecting an Example
 
 Example files are part of source code. Check file README.md for details:
 
@@ -53,10 +53,12 @@ For a snapshot of tasks configured in the example :
 
 	$ cacao-task-manager cacaoloop-ex01
 
+The above command will not run any code: it will only display tasks contained in the example.
 
-# 1.3 Running Example
 
-Follow instructions in file README.md in example conf directory :
+# 1.3 Running an Example
+
+Read and follow the instructions in file [README.md](https://github.com/cacao-org/cacao/tree/dev/AOloopControl/examples/cacaoloop-ex01-conf) in example conf directory.
 
 	$ more cacaoloop-ex01-conf/README.md
 
