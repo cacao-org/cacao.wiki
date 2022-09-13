@@ -1,4 +1,4 @@
-# Running a cacao loop: example
+# Running a cacao loop example
 
 
 Example files are distributed with the source code within the examples subdirectory. Check file [README.md](https://github.com/cacao-org/cacao/tree/dev/AOloopControl/examples) for details.
