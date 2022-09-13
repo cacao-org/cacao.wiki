@@ -32,14 +32,14 @@ Useful tools that can be run anytime :
     $ milk-fpsCTRL     # inspect/control current function parameter strucutures
     $ tmux ls          # list tmux sessions
 
-To exit streamCTRL, procCTRL or fpsCTRL, type "x".
+To exit milk-streamCTRL, milk-procCTRL or milk-fpsCTRL, type "x".
 
 
 
 
 # 1.2 Selecting an Example
 
-Example files are part of source code. Check file README.md for details:
+Example files are distributed with the source code within the examples subdirectory. Check file [README.md](https://github.com/cacao-org/cacao/tree/dev/AOloopControl/examples/cacaoloop-ex01-conf) for details:
 
 	$ more $MILK_ROOT/plugins/cacao-src/AOloopControl/examples/README.md
 
@@ -64,9 +64,10 @@ Read and follow the instructions in file [README.md](https://github.com/cacao-or
 
 Quick summary of steps :
 
-    $ cacao-task-manager -X 3 cacaoloop-ex01
-    $ cp cacaoloop-ex01-conf/aorunscript .
-    $ ./aorunscript
+    $ cacao-task-manager -X 3 cacaoloop-ex01    # runs tasks 0-3
+    $ cp cacaoloop-ex01-conf/aorunscript .      # copy user script
+    $ ./aorunscript                             # run user script
+
 
 
 
