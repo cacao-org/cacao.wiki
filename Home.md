@@ -12,7 +12,7 @@
 - [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
 
-## Running the example
+## Running examples
 
 - [cacao example session](https://github.com/cacao-org/cacao/wiki/running-cacao-example)
 
