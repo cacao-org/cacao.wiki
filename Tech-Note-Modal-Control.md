@@ -110,6 +110,8 @@ cacao-aorun-039-compstrCM
 
 # 5. Using Synthetic Response Matrix
 
+## Principle
+
 The system mode approach makes no assumption about the input disturbances. With some knowledge of input disturbance, a more optimal control scheme can be implemented :
 - There is little value in controlling modes that are not present in the input 
 - Control authority should be maximized on modes known to exhibit strong variations in the input
@@ -123,6 +125,34 @@ The corresponding calibration process then follows these steps:
 3. If needed, transform **RMmodesDM** and **RMmodesWFS** to a zonal basis for convenience, such that it is easy to compute the response to arbitrary DM modes.
 4. Choose a basis of DM modes representative of expected disturbances. A particularly convenient basis will be a Fourier basis where the mode amplitude varies as a function of spatial frequency. Strong-values tip and tilt modes can be added to the set to ensure proper control of these modes. This is the synthetic set **RMmodesDM-synthetic**, from which the corresponding simulated WFS response **RMmodesWFS-synthetic** is computed.
 5. Perform the SVD-based PCA on the syntheric RM to yield the control modes **CMmodesDM** and **CMmodesWFS**.
+
+
+## cacao Implementation
+
+Run the following commands from the loop rootdir:
+
+```bash
+cacao-mkDMpokemodes
+
+cacao-aorun-030-acqlinResp -n 100 -w HpokeC
+
+# Decode Hadamard RM to zonal basis
+#
+cacao-aorun-031-RMHdecode
+
+# Compute zonal masks to handle edge effects
+#
+cacao-aorun-032-RMmkmask
+
+# Make synthetic RM
+# Maximum cycle per aperture = 20
+#
+cacao-aorun-033-RM-mksynthetic -c 20
+
+cacao-aorun-039-compstrCM
+```
+
+
 
 
 # 6. Data-driven Synthetic RM and CM
