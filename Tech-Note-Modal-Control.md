@@ -41,7 +41,12 @@ Modal control allows for independent control of individual modes. With an integr
 
 The choice of the control mode is critical (see below) to take full advantage of modal control.
 
-Modal control also provide a low-dimension space that captures almost all of the relevant information, allowing for easier inspection of loop behavior and more efficient (lower computation load) implementation of advanced control laws such as predictive control.
+Modal control also provide a low-dimension space that captures almost all of the relevant information, allowing for easier inspection of loop behavior and more efficient (lower computation load) implementation of advanced features such as:
+- Real-time pseudo-open loop telemetry: Summing the DM control and WFS residual in modal space provides a modal representation of the input disturbance. This is particularly useful for predictive control, or more generally to estimate how a different control law than the one currently running would perform. For example, the loop performance can be computed as a function of loop gain without actually changing the gain.
+- Temporal analysis of each mode, by inspection of PSDs
+- Predictive control on a mode-by-mode basis
+- Predictive control across all modes (taking into account correlations between modes across the temporal domain)
+- Self-test: add a disturbance to a mode, and check that the loop reacts to this specific mode only
 
 
 ## How to choose the control modes ?
