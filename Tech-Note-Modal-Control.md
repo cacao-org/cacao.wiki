@@ -106,7 +106,8 @@ cacao-aorun-039-compstrCM
 # conf/CMmodesWFS/CMmodesWFS.fits
 ```
 
-
+Source code:
+- [SVD-based control modes computation](https://github.com/cacao-org/cacao/blob/dev/computeCalib/compute_straight_CM.c)
 
 # 5. Using Synthetic Response Matrix
 
