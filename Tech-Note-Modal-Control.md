@@ -6,6 +6,9 @@ Modal Control
 
 # 1. Overview
 
+
+## What is modal control ?
+
 In modal control, the AO loop computation is split in 3 sequential steps:
 
 - **WFS modal extraction**: WFS mode coefficients are computed (input: WFS signal, output: WFS mode coefficients)
@@ -32,9 +35,31 @@ For example, if the WFS signal is a 2D image of 100x100 pixel, the DM is a 2D ar
 More advanced control schemes (predictive control etc..) may be included in the modal filtering.
 
 
+## Why modal control ?
+
+Modal control allows for independent control of individual modes. With an integrator controller, loop gain, leak and limit (min/max value) can be set independently for each mode according to input disturbance amplitude, temporal speed, and measurement noise level.
+
+The choice of the control mode is critical (see below) to take full advantage of modal control.
+
+Modal control also provide a low-dimension space that captures almost all of the relevant information, allowing for easier inspection of loop behavior and more efficient (lower computation load) implementation of advanced control laws such as predictive control.
 
 
-# 2. Control Modes
+## How to choose the control modes ?
+
+There are several relevant (and often competing) factors:
+
+- DM actuators. All control modes should be within the DM actuation space.
+- WFS sensitivity. Control modes should avoid the WFS null space, and prioritize modes that provide the strongest signal.
+- Input amplitude: Modes with the strongest amplitude in the input disturbance should be prioritized
+- Orthogonality: Control modes should be orthogonal .. in WFS space and in DM space as much as possible
+- Statistical independence: Control modes should be statiscically independent in the input disturbance
+
+Not all constraints can be simultaneously met.
+
+Modal control implies a prioritized order of modes, with the lowest index modes being the "dominant" ones, which will be driven with the highest gain.
+
+
+# 2. Control Modes Representation
 
 The control modes are represented in both DM and WFS space :
 
