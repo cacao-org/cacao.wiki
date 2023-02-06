@@ -37,8 +37,8 @@ More advanced control schemes (predictive control etc..) may be included in the 
 
 The control modes are represented in both DM and WFS space :
 
-	- **CMmodesWFS** is a 3D data cube where each slice is the mode in WFS space
-	- **CMmodesDM** is a 3D data cube where each slice is the corresponding DM displacement map
+- **CMmodesWFS** is a 3D data cube where each slice is the mode in WFS space
+- **CMmodesDM** is a 3D data cube where each slice is the corresponding DM displacement map
 
 Since **CMmodesWFS** is used to decompose the input WFS signal in modal coefficients, it should be an orthogonal basis (dot product between different slices is zero), such that the WFS signal can be multiplied by CMmodesWFS to yield the WFS mode values modevalWFS.
 
