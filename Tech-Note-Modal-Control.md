@@ -57,7 +57,7 @@ For example the first two slices of the RMmodesDM cube may be tip and tilt on th
 
 
 
-# 4. Computing Control Modes from Linear Response
+# 4. Computing Control Modes from Linear Response: the System Modes
 
 The control modes can be computed by principal component analysis (PCA) of the WFS responses as follows:
 
@@ -67,6 +67,43 @@ The control modes can be computed by principal component analysis (PCA) of the W
 The calibration process may then consist of the following steps:
 
 1. Choose a set of poke modes **RMmodesDM** for the linear calibration
-2. Measure the corresponding linear response **RMmodesWFS**
-3. Perform PCS using SVD to compute **CMmodesWFS** and **CMmodesDM**
+2. Measure the corresponding linear response **RMmodesWFS** by physically actuating the AO system DM and recording the corresponding WFS changes
+3. Perform PCA using SVD to compute **CMmodesWFS** and **CMmodesDM** as described above
 
+This calibration scheme will identify, among the linear space probed by the pokes sent to the DM (**RMmodesDM**), the DM patterns creating the strongest WFS response. This is performed by the PCA which idenfies and sorts these modes according to WFS response. 
+
+If the **RMmodesDM** covers all possible DM actuations (by choosing a zonal or Hadamard poke scheme), this approach will yield the system modes: the DM patterns producing the strongest possible WFS signals.
+
+
+# 5. Using Synthetic Response Matrix
+
+The system mode approach makes no assumption about the input disturbances. With some knowledge of input disturbance, a more optimal control scheme can be implemented :
+- There is little value in controlling modes that are not present in the input 
+- Control authority should be maximized on modes known to exhibit strong variations in the input
+
+Ideally, the **RMmodesDM** pokes should be representative of the disturbances experienced in closed loop. In ground-based adpative optics, for example, temporabl variance is strongest for low-order modes, and tip-tilt may be especially strong due to telescope vibrations. This can be achieved by transforming the measured response matrix (**RMmodesDM** and **RMmodesWFS**) into a synthetic response matrix that is more representative of expected disturbances.
+
+The corresponding calibration process then follows these steps:
+
+1. Choose a COMPLETE set of poke modes **RMmodesDM** for the linear calibration that explores the full space of possible DM actuations. This can be a zonal or Hadamard basis.
+2. Measure the corresponding linear response **RMmodesWFS** by physically actuating the AO system DM and recording the corresponding WFS changes.
+3. If needed, transform **RMmodesDM** and **RMmodesWFS** to a zonal basis for convenience, such that it is easy to compute the response to arbitrary DM modes.
+4. Choose a basis of DM modes representative of expected disturbances. A particularly convenient basis will be a Fourier basis where the mode amplitude varies as a function of spatial frequency. Strong-values tip and tilt modes can be added to the set to ensure proper control of these modes. This is the synthetic set **RMmodesDM-synthetic**, from which the corresponding simulated WFS response **RMmodesWFS-synthetic** is computed.
+5. Perform the SVD-based PCA on the syntheric RM to yield the control modes **CMmodesDM** and **CMmodesWFS**.
+
+
+# 6. Data-driven Synthetic RM and CM
+
+The optimal synthetic RM is derived from WFS telemetry during closed loop. Ideally, the AO system periodically recomputes its control modes from WFS residuals.
+
+This requires the same complete measured response matrix as described in the previous section (steps 1-3). A mapping from WFS to DM space is also required :
+
+4. Compute a pseudo-inverse **psinvRM** of the response matrix, which allows for WFS signals to be converted to DM space
+
+The steps followed during closed loop are then :
+
+5. Record a large set of WFS signals, to be adopted as the **RMmodesWFS**
+6. Perform a PCA of **RMmodesWFS** to compute **CMmodesWFS**
+7. Multiply **CMmodesWFS** by **psinvRM** to compute **CMmodesDM**
+
+Note that steps 4 and 7 are needed here because the starting point is in WFS space, unlike the system modes and synthetic RM approaches described in sections 4 and 5.
