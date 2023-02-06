@@ -50,8 +50,8 @@ Since **CMmodesWFS** is used to decompose the input WFS signal in modal coeffici
 
 The AO system response matrix captures the linear relationship between DM perturbations and WFS signal. In cacao, this is stored as a pair of 3D data cubes:
 	
-	- **RMmodesDM** are the DM patterns for which the system response is measured
-	- **RMmodesWFS** are the corresponding WFS linear responses
+- **RMmodesDM** are the DM patterns for which the system response is measured
+- **RMmodesWFS** are the corresponding WFS linear responses
 
 For example the first two slices of the RMmodesDM cube may be tip and tilt on the DM, and the first two slices of RMmodesWFS are then the WFS linear response to tip and tilt respectively. This representation allows for a wide range of calibration to be stored, including zonal (RMmodesDM slices are then single pixel actuations), Fourier (RMmodesDM slices are sine waves on the DM), or Zernike.
 
@@ -61,6 +61,12 @@ For example the first two slices of the RMmodesDM cube may be tip and tilt on th
 
 The control modes can be computed by principal component analysis (PCA) of the WFS responses as follows:
 
-	- Perform PCA on **RMmodesWFS**, which identifies the main components of the WFS response for the set of DM actuations (**RMmodesDM**). The result of this decomposition is **CMmodesWFS**, which by construction is an orthonormal basis that can be used to decompose the WFS signal into mode values by MVM.
-	- In the above step, store the linear transformation used to go grom **RModesWFS** to **CMmodesWFS**, and apply the same tranformation to **RMmodesDM** to compute **CMmodesDM**. This ensures that **CMmodesDM** is the DM-space representation of the control modes.
+- Perform PCA on **RMmodesWFS**, which identifies the main components of the WFS response for the set of DM actuations (**RMmodesDM**). The result of this decomposition is **CMmodesWFS**, which by construction is an orthonormal basis that can be used to decompose the WFS signal into mode values by MVM.
+- In the above step, store the linear transformation used to go grom **RModesWFS** to **CMmodesWFS**, and apply the same tranformation to **RMmodesDM** to compute **CMmodesDM**. This ensures that **CMmodesDM** is the DM-space representation of the control modes.
 	
+The calibration process may then consist of the following steps:
+
+1. Choose a set of poke modes **RMmodesDM** for the linear calibration
+2. Measure the corresponding linear response **RMmodesWFS**
+3. Perform PCS using SVD to compute **CMmodesWFS** and **CMmodesDM**
+
