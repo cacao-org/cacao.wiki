@@ -33,6 +33,7 @@ More advanced control schemes (predictive control etc..) may be included in the 
 
 
 
+
 # 2. Control Modes
 
 The control modes are represented in both DM and WFS space :
@@ -42,7 +43,7 @@ The control modes are represented in both DM and WFS space :
 
 Since **CMmodesWFS** is used to decompose the input WFS signal in modal coefficients, it should be an orthogonal basis (dot product between different slices is zero), such that the WFS signal can be multiplied by CMmodesWFS to yield the WFS mode values modevalWFS.
 
-**CMmodesDM** is used to expand the DM mode values (modevalDM) into a DM shape, which does not require CMmodesDM to be an orthonormal.
+**CMmodesDM** is used to expand the DM mode values (modevalDM) into a DM shape, which does not require CMmodesDM to be an orthonormal basis.
 
 
 
@@ -59,6 +60,8 @@ For example the first two slices of the RMmodesDM cube may be tip and tilt on th
 
 # 4. Computing Control Modes from Linear Response: the System Modes
 
+## Principle
+
 The control modes can be computed by principal component analysis (PCA) of the WFS responses as follows:
 
 - Perform PCA on **RMmodesWFS**, which identifies the main components of the WFS response for the set of DM actuations (**RMmodesDM**). The result of this decomposition is **CMmodesWFS**, which by construction is an orthonormal basis that can be used to decompose the WFS signal into mode values by MVM.
@@ -73,6 +76,36 @@ The calibration process may then consist of the following steps:
 This calibration scheme will identify, among the linear space probed by the pokes sent to the DM (**RMmodesDM**), the DM patterns creating the strongest WFS response. This is performed by the PCA which idenfies and sorts these modes according to WFS response. 
 
 If the **RMmodesDM** covers all possible DM actuations (by choosing a zonal or Hadamard poke scheme), this approach will yield the system modes: the DM patterns producing the strongest possible WFS signals.
+
+
+## cacao Implementation
+
+Run the following commands from the loop rootdir:
+
+```bash
+# Create DM poke modes
+#
+cacao-mkDMpokemodes
+
+# Measure Hadamard mode response matrix
+# perform 100 iterations
+# wait for output (-w)
+# 
+cacao-aorun-030-acqlinResp -n 100 -w HpokeC
+#
+# Output : 
+# conf/RMmodesDM/RMmodesDM.fits
+# conf/RMmodeWFS/RMmodesWFS.fits
+
+# Compute CM by PCA/SVD
+#
+cacao-aorun-039-compstrCM
+# 
+# Output:
+# conf/CMmodesDM/CMmodesDM.fits
+# conf/CMmodesWFS/CMmodesWFS.fits
+```
+
 
 
 # 5. Using Synthetic Response Matrix
