@@ -56,6 +56,9 @@ See [modal filtering source code](https://github.com/cacao-org/cacao/blob/dev/AO
 
 The selfRM encodes the modal response of the loop to modal excitation.
 
+[selfRM video](https://youtube.com/shorts/V510Dgd0F0s)
+
+Description:
 
 Modal self response matrix acquired by cacao
 Harwdware details:
@@ -76,7 +79,7 @@ The selfRM should ideally show a diagonal (identity matrix) appear after a few f
 
 The video shows consecutive slices of the selfRM. The expected diagonal appears at slice ~4 and quickly grows in amplitude to ~0.85. It then fades as the AO loop corrects the injected disturbance. The diagonal then becomes negative due to correction overshoot, as is expected from running with loop gain of 0.4 and a ~2 frame latency.
 
-[selfRM](https://youtube.com/shorts/V510Dgd0F0s)
+
 
 
 
