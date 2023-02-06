@@ -31,3 +31,4 @@
 
 - [DM masking](https://github.com/cacao-org/cacao/wiki/DM-masking)
 - [Advanced AO control](https://github.com/cacao-org/cacao/wiki/Future-Directions-for-Advanced-Adaptive-Optics-Control)
+- [Modal control](https://github.com/cacao-org/cacao/wiki/Tech-Note-Modal-Control)
