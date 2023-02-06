@@ -52,6 +52,13 @@ See [modal filtering source code](https://github.com/cacao-org/cacao/blob/dev/AO
 
 
 
+## SelfRM
+
+[selfRM](https://youtube.com/shorts/V510Dgd0F0s)
+
+
+
+
 ## How to choose the control modes ?
 
 There are several relevant (and often competing) factors:
