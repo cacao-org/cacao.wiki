@@ -52,7 +52,10 @@ See [modal filtering source code](https://github.com/cacao-org/cacao/blob/dev/AO
 
 
 
-## Modal AO loop diagnostic example: seflRM
+## Modal AO loop diagnostic example: self responde matrix (selfRM)
+
+The selfRM encodes the modal response of the loop to modal excitation.
+
 
 Modal self response matrix acquired by cacao
 Harwdware details:
