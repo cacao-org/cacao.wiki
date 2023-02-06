@@ -48,6 +48,9 @@ Modal control also provide a low-dimension space that captures almost all of the
 - Predictive control across all modes (taking into account correlations between modes across the temporal domain)
 - Self-test: add a disturbance to a mode, and check that the loop reacts to this specific mode only
 
+See [modal filtering source code](https://github.com/cacao-org/cacao/wiki/Tech-Note-Modal-Control) where several of these features are implemented.
+
+
 
 ## How to choose the control modes ?
 
