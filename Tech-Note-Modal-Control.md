@@ -52,7 +52,26 @@ See [modal filtering source code](https://github.com/cacao-org/cacao/blob/dev/AO
 
 
 
-## SelfRM
+## Modal AO loop diagnostic example: seflRM
+
+Modal self response matrix acquired by cacao
+Harwdware details:
+- DM: 2000-actuator MEMS
+- WFS: Pyramid WFS, 120x120 pixel (EMCCD)
+- Loop speed 2 kHz
+- Modal control, 939 control modes
+- Loop gain = 0.4 (all modes)
+- Leak = 2% (all modes)
+
+Self-RM shows the modal response to modal excitation.
+X axis: WFS mode index (mode seen)
+Y axis: DM mode index (mode poked)
+Z axis: time step since DM mode poked in unit of WFS frame 
+pixel value shows mode amplitude
+
+The selfRM should ideally show a diagonal (identity matrix) appear after a few frames of latency. If mode m is poked, only mode m should be seen by the WFS. Off-diagonal elements show crosstalk between modes.
+
+The video shows consecutive slices of the selfRM. The expected diagonal appears at slice ~4 and quickly grows in amplitude to ~0.85. It then fades as the AO loop corrects the injected disturbance. The diagonal then becomes negative due to correction overshoot, as is expected from running with loop gain of 0.4 and a ~2 frame latency.
 
 [selfRM](https://youtube.com/shorts/V510Dgd0F0s)
 
