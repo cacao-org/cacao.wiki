@@ -1,7 +1,7 @@
 [Home](Home)
 
 
-## System setup and performance
+## Installation, System Setup and Performance
 
 - [Real-Time OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [OS Performance Tuning](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
@@ -12,11 +12,19 @@
 - [GPU drivers and tools](https://github.com/cacao-org/cacao/wiki/GPU-tools)
 - [cacao Performance](https://github.com/cacao-org/cacao/wiki/Compute-Performance-Benchmarks)
 
-## Running the example
+
+## User Guide
+
+- [logging](https://github.com/cacao-org/cacao/wiki/logging)
+
+
+### cacao by examples
 
 - [cacao example session](https://github.com/cacao-org/cacao/wiki/running-cacao-example)
 
-## Coding standards for developers
+
+
+## Programming with milk and cacao
 
 - [Code format](https://github.com/cacao-org/cacao/wiki/Code-format)
 - [Debug tools](https://github.com/cacao-org/cacao/wiki/DEBUG-tools)
@@ -29,3 +37,4 @@
 
 - [DM masking](https://github.com/cacao-org/cacao/wiki/DM-masking)
 - [Advanced AO control](https://github.com/cacao-org/cacao/wiki/Future-Directions-for-Advanced-Adaptive-Optics-Control)
+- [Modal control](https://github.com/cacao-org/cacao/wiki/Tech-Note-Modal-Control)
