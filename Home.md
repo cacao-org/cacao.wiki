@@ -14,7 +14,8 @@
 
 ## User Guide
 
-- [logging](https://github.com/cacao-org/cacao/wiki/logging)
+- [Setting up an AO loop](https://github.com/cacao-org/cacao/wiki/setupAOloop)
+- [Logging](https://github.com/cacao-org/cacao/wiki/logging)
 
 
 ## cacao by examples

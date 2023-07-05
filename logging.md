@@ -32,7 +32,10 @@ Log entries are added by cacao scripts, and can also be added by running the `ca
 ```bash
 cacao-log KEYW1 ... KEYWN message to be logged
 ```
-Where the number of keywords can be 0(none) or more. If entering `cacao-log` entries outside of a script.
+Keywords are optional, but their use is encouraged to aid with automatic log searaches.
+
+Log entries will include a `source` field (before the keywords) indicating the script from which the message originates.
+If entering `cacao-log` entries outside of a script, the `source` is set to `user`.
 
 ### 1.3. cacao logging (interactive)
 
