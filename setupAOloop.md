@@ -30,3 +30,27 @@ Last access time   : 2023-07-04 23:09:09.678325791 -1000
 This shows that loopnumber 7 is already in use, connecting with DM index 10. If setting up a new loop we will then choose different loopnumber and DMindex values.
 
 
+## 2. Useful tools and conventions
+
+List all cacao scripts and brief description :
+```bash
+$ cacao-commands
+```
+
+Current streams on system :
+```bash
+$ milk-streamCTRL
+```
+
+Current function parameter structures on system :
+```bash
+$ milk-fpsCTRL
+```
+
+Current procinfo instances on system :
+```bash
+$ milk-procCTLR
+```
+
+For every milk and cacao command, options `-hs` and `-h` provide a 1-line description and an extend help message.
+
