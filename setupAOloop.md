@@ -15,7 +15,7 @@ One first step will be to choose a loop number (positive integer) and deformable
 :warning: When running mupltiple loops on the same system, make sure they have different loop numbers, and point to the correct DM index (if in simulation mode, different DMs for each loop). 
 To list current loops on a system, run `cacao-loops`. Example output:
 
-```bash
+```
 $ cacao-loops
 
 cacao loops on system :
