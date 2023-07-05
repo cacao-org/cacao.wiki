@@ -8,7 +8,7 @@ There are two types of logs:
 
 All ASCII logs appear in directory `logdir-$CACAO_LOOPNAME` one directory upstream of `$CACAO_LOOPROOTDIR`. The directory can be created ahead of time as a symlink to the main logging location. Files are organized in UT date subdirectories.
 
-For convenience, this directory is symlinked to `logdir` within `$CACAO_LOOPROOTDIR`.
+This directory is symlinked to `logdir` within `$CACAO_LOOPROOTDIR`.
 
 ### 1.1. fpsCTRL logging
 
